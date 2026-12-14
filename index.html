@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speer Custom Homes | Built in Motion</title>
+<meta name="claude:search" content="A scroll-animated demo website for a custom home builder in Richardson, Texas. A crane lowers the company name in, then a 3D house builds itself from slab to finished home as you scroll, with the build process steps alongside. Dark, cinematic construction look with bronze lettering, plus projects, before and after photos, FAQ and a consultation form.">
+<meta name="description" content="Speer Custom Homes builds custom homes, additions and remodels across Richardson, Plano, Dallas and Frisco. Licensed general contractor based in Richardson, Texas.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F6F2EA; --paper-2:#EDE7DC; --ink:#1F2A33; --ink-2:#44505A; --muted:#6B747C;
+  --line:#D8D0C2; --bronze:#8A6A3F; --bronze-light:#C9A36B; --white:#FFFDF9;
+  --serif:"Libre Caslon Text", Georgia, "Times New Roman", serif;
+  --sans:"Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --wrap:1180px; --r:4px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.15;letter-spacing:-.01em}
+h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:18px}
+h3{font-size:22px;margin-bottom:8px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze);margin-bottom:14px}
+.lede{font-size:19px;color:var(--ink-2);max-width:640px}
+.ph{background:#FFF1C9;color:#6B4E00;padding:0 4px;border-radius:2px;font-style:normal}
+section{padding:104px 0}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:99}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 15px/1 var(--sans);letter-spacing:.02em;text-decoration:none;padding:16px 26px;border-radius:var(--r);border:1px solid transparent;transition:background .2s,color .2s,border-color .2s;cursor:pointer}
+.btn-primary{background:var(--ink);color:var(--white)}
+.btn-primary:hover{background:#0F171E}
+.btn-light{background:var(--white);color:var(--ink)}
+.btn-light:hover{background:var(--paper-2)}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(246,242,234,.96);border-bottom:1px solid var(--line);backdrop-filter:saturate(1.2) blur(6px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:38px;height:38px;flex:none}
+.logo b{display:block;font:700 20px/1 var(--serif);letter-spacing:.14em}
+.logo small{display:block;font:600 10.5px/1 var(--sans);letter-spacing:.32em;color:var(--muted);margin-top:5px}
+.nav ul{display:flex;gap:34px;list-style:none}
+.nav ul a{text-decoration:none;font-size:15px;font-weight:500;color:var(--ink-2)}
+.nav ul a:hover{color:var(--ink)}
+.nav-right{display:flex;align-items:center;gap:22px}
+.nav-phone{font-weight:600;font-size:15px;text-decoration:none}
+.nav .btn{padding:13px 20px;font-size:14px}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:var(--r);width:44px;height:44px;align-items:center;justify-content:center;cursor:pointer}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:18px;height:1.5px;background:var(--ink);position:relative}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute}
+.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+
+/* Hero */
+.hero{position:relative;min-height:min(88vh,820px);display:flex;align-items:flex-end;color:#fff;padding:0 0 88px}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,22,28,.72) 0%,rgba(15,22,28,.45) 45%,rgba(15,22,28,0) 75%),linear-gradient(180deg,rgba(15,22,28,0) 50%,rgba(15,22,28,.55) 100%)}
+.hero .wrap{position:relative;z-index:1;width:100%}
+.hero .eyebrow{color:#E6CFA6}
+.hero h1{font-size:clamp(40px,6vw,76px);max-width:900px;margin-bottom:22px}
+.hero p{font-size:20px;max-width:600px;color:rgba(255,255,255,.88);margin-bottom:34px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+
+/* Trust bar */
+.trust{background:var(--ink);color:#fff;padding:0}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.trust div.item{padding:30px 24px;border-left:1px solid rgba(255,255,255,.12)}
+.trust div.item:first-child{border-left:0;padding-left:0}
+.trust strong{display:block;font:400 30px/1.1 var(--serif);color:var(--bronze-light);margin-bottom:6px}
+.trust span{font-size:14px;color:rgba(255,255,255,.75);line-height:1.45;display:block}
+
+/* Intro */
+.intro .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:80px;align-items:center}
+.intro p+p{margin-top:16px}
+.intro-img{position:relative}
+.intro-img img{border-radius:var(--r);aspect-ratio:4/5;object-fit:cover;width:100%}
+.intro-img figcaption{position:absolute;left:-28px;bottom:36px;background:var(--white);padding:20px 24px;border-left:3px solid var(--bronze);max-width:260px;box-shadow:0 20px 40px -24px rgba(31,42,51,.35);font-size:14px;color:var(--ink-2)}
+.intro-img figcaption b{display:block;font:400 20px/1.2 var(--serif);color:var(--ink);margin-bottom:4px}
+.signature{margin-top:28px;padding-top:24px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+
+/* Services */
+.services{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px}
+.sec-head .lede{max-width:460px}
+.svc-feature{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:center;padding-bottom:56px;border-bottom:1px solid var(--line)}
+.svc-feature figure{margin:0}.svc-feature img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r);display:block}
+.svc-feature h3{font-size:34px;margin:6px 0 14px}
+.svc-feature p{color:var(--ink-2)}
+.svc-list{list-style:none;padding:0;margin:20px 0 24px;display:grid;gap:10px}
+.svc-list li{padding-left:22px;position:relative;color:var(--ink-2);font-size:15.5px}
+.svc-list li::before{content:"";position:absolute;left:0;top:.7em;width:10px;height:1px;background:var(--bronze)}
+.svc-link{font:600 14.5px var(--sans);color:var(--bronze);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.svc-link:hover{color:var(--ink)}
+.svc-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 36px;padding-top:56px}
+.svc-card figure{margin:0 0 20px}.svc-card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);display:block}
+.svc-card h3{font-size:23px;margin:4px 0 10px}
+.svc-card p{color:var(--ink-2);font-size:15.5px;margin:0 0 14px}
+.svc-feature .num,.svc-card .num{font:400 15px var(--serif);color:var(--bronze);display:block}
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.svc{padding:36px 28px 36px 0;border-right:1px solid var(--line)}
+.svc+.svc{padding-left:28px}
+.svc:last-child{border-right:0}
+.svc .num{font:400 15px var(--serif);color:var(--bronze);margin-bottom:28px;display:block}
+.svc p{color:var(--ink-2);font-size:15.5px}
+
+/* Projects */
+.proj-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:28px}
+.proj{grid-column:span 4}
+.proj.half{grid-column:span 6}
+.proj.half img{aspect-ratio:4/3}
+.proj.tri img{aspect-ratio:4/3}
+.proj.lg{grid-column:span 8;grid-row:span 2}
+.proj figure{overflow:hidden;border-radius:var(--r);background:var(--paper-2)}
+.proj img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s ease}
+.proj.lg img{aspect-ratio:auto;height:100%;min-height:520px}
+.proj a{text-decoration:none;display:flex;flex-direction:column;height:100%}
+.proj.lg figure{flex:1}
+.proj a:hover img{transform:scale(1.025)}
+.proj .meta{display:flex;justify-content:space-between;gap:16px;padding-top:16px;align-items:baseline}
+.proj h3{font-size:20px;margin:0}
+.proj .loc{font-size:14px;color:var(--muted);white-space:nowrap}
+.proj .tag{font-size:13px;color:var(--bronze);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+.proj-note{margin-top:30px;font-size:14px;color:var(--muted)}
+.proj-list{margin-top:56px;border-top:1px solid var(--line)}
+.proj-list li{list-style:none;display:grid;grid-template-columns:1.4fr 1fr 160px;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.proj-list li span:nth-child(2){color:var(--ink-2)}
+.proj-list li span:last-child{text-align:right;color:var(--muted)}
+
+/* Process */
+.process{background:var(--ink);color:#fff}
+.process h2{color:#fff}
+.process .lede{color:rgba(255,255,255,.75)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;counter-reset:s}
+.step{padding:32px 28px 8px 0;border-top:1px solid rgba(255,255,255,.2);position:relative}
+.step+.step{padding-left:28px;border-left:1px solid rgba(255,255,255,.1)}
+.step::before{counter-increment:s;content:"0" counter(s);font:400 44px/1 var(--serif);color:var(--bronze-light);display:block;margin-bottom:22px}
+.step h3{color:#fff}
+.step p{font-size:15.5px;color:rgba(255,255,255,.72)}
+
+/* Craft */
+.craft .wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.craft img{border-radius:var(--r);width:100%;height:100%;object-fit:cover}
+.craft .text{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-bottom:48px}
+.checks{list-style:none;display:grid;gap:14px;margin-top:8px}
+.checks li{padding-left:30px;position:relative;color:var(--ink-2)}
+.checks li::before{content:"";position:absolute;left:0;top:9px;width:14px;height:8px;border-left:2px solid var(--bronze);border-bottom:2px solid var(--bronze);transform:rotate(-45deg)}
+
+/* Reviews */
+.reviews{background:var(--paper-2)}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.rev{background:var(--white);padding:36px 32px;border-radius:var(--r);border:1px solid var(--line);display:flex;flex-direction:column}
+.rev blockquote{font:400 19px/1.55 var(--serif);margin-bottom:24px;flex:1}
+.rev cite{font-style:normal;font-size:14px;color:var(--muted)}
+.rev cite b{display:block;color:var(--ink);font-weight:600;font-size:15px}
+.stars{color:var(--bronze);letter-spacing:3px;margin-bottom:16px;font-size:15px}
+
+/* Area */
+.area .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;align-items:start}
+.cities{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.cities li{list-style:none;padding:18px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-size:16px}
+.cities li:nth-child(odd){padding-right:24px;border-right:1px solid var(--line)}
+.cities li:nth-child(even){padding-left:24px}
+.cities small{color:var(--muted);font-size:13.5px}
+
+/* FAQ */
+.faq{background:var(--white);border-top:1px solid var(--line)}
+.faq .wrap{display:grid;grid-template-columns:1fr 1.6fr;gap:80px}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:24px 40px 24px 0;font:400 20px/1.35 var(--serif);position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:20px;font:300 28px var(--sans);color:var(--bronze)}
+details[open] summary::after{content:"\2212"}
+details p{padding:0 40px 26px 0;color:var(--ink-2)}
+
+/* Contact */
+.contact .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:80px}
+.contact-info dl{margin-top:36px;display:grid;gap:22px}
+.contact-info dt{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.contact-info dd{font:400 21px/1.35 var(--serif)}
+.contact-info dd a{text-decoration:none}
+form{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:40px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
+label{font-size:14px;font-weight:600;color:var(--ink-2)}
+input,select,textarea{font:inherit;font-size:16px;padding:13px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);color:var(--ink);width:100%}
+textarea{min-height:120px;resize:vertical}
+form .btn{width:100%;justify-content:center;margin-top:6px}
+.form-note{font-size:13px;color:var(--muted);margin-top:14px;text-align:center}
+.form-done{display:none;text-align:center;padding:40px 10px}
+.form-done h3{font-size:28px}
+form.sent .fields{display:none}form.sent .form-done{display:block}
+
+/* Footer */
+footer{background:#161E25;color:rgba(255,255,255,.7);padding:64px 0 36px;font-size:14.5px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.1)}
+footer .logo b{color:#fff}footer .logo small{color:rgba(255,255,255,.5)}
+footer h4{font:600 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:16px}
+footer ul{list-style:none;display:grid;gap:9px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+.legal{display:flex;justify-content:space-between;gap:20px;padding-top:28px;font-size:13px;color:rgba(255,255,255,.45);flex-wrap:wrap}
+
+
+/* Before & after */
+.ba{background:var(--white);border-top:1px solid var(--line)}
+.ba-tabs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;margin-top:14px;scrollbar-width:thin}
+.ba-tabs button{flex:none;width:118px;scroll-snap-align:start;padding:0;border:2px solid transparent;background:none;border-radius:5px;cursor:pointer;text-align:left;opacity:.72}
+.ba-tabs button img{width:100%;height:78px;object-fit:cover;border-radius:3px;display:block}
+.ba-tabs button span{display:block;font:500 12.5px/1.3 var(--sans);color:var(--ink-2);padding:6px 4px 4px}
+.ba-tabs button[aria-selected=true]{border-color:var(--bronze);opacity:1}
+.ba-tabs button:hover{opacity:1}
+.ba-nav{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.ba-arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--white);font-size:18px;cursor:pointer;color:var(--ink)}
+.ba-arrow:hover{background:var(--paper-2)}
+.ba-bar2{display:flex;justify-content:flex-end}
+.ba-frame{position:relative;aspect-ratio:4/3;max-height:78vh;margin:0 auto;overflow:hidden;border-radius:var(--r);background:var(--paper-2);--pos:50%;user-select:none}
+.ba-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08);pointer-events:none}
+.ba-knob{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.ba-tag{position:absolute;top:18px;font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;background:rgba(20,28,35,.72);color:#fff;padding:7px 12px;border-radius:3px;pointer-events:none}
+.ba-tag.l{left:18px}.ba-tag.r{right:18px}
+.ba-frame input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;padding:0;border:0;-webkit-appearance:none;appearance:none}
+.ba-frame:has(input:focus-visible) .ba-knob{outline:3px solid var(--bronze-light);outline-offset:2px}
+.ba-bar{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:16px;flex-wrap:wrap}
+.ba-cap{color:var(--ink-2);font-size:15px}
+.btn-link{background:none;border:0;font:600 14px var(--sans);color:var(--bronze);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:10px 0;min-height:44px}
+.ba-panel{margin-top:16px;padding:28px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 20px;align-items:end}
+.ba-panel input[type=file]{padding:10px;background:var(--white);font-size:14px}
+.ba-panel .form-note{grid-column:1/-1;margin-top:4px}
+.ba-actions{grid-column:1/-1;display:flex;gap:20px;align-items:center}
+.ba-actions .btn{padding:13px 22px}
+
+/* Gallery */
+.g-count{position:absolute;left:14px;bottom:14px;z-index:1;font:600 12.5px var(--sans);background:rgba(20,28,35,.78);color:#fff;padding:7px 11px;border-radius:3px;display:flex;gap:7px;align-items:center}
+.proj figure{position:relative}
+.lb{position:fixed;inset:0;z-index:100;background:var(--paper);color:var(--ink);display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:0}
+.lb[hidden]{display:none}
+.lb-top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:14px 28px;background:var(--white);border-bottom:1px solid var(--line)}
+.lb-eye{font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--bronze);margin:0 0 2px}
+.lb-top h3{font-size:22px;margin:0;font-weight:400;color:var(--ink)}
+.lb-right{display:flex;align-items:center;gap:16px}
+.lb-count{white-space:nowrap;font:500 14px var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
+.lb-before{background:var(--white);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 16px;font:600 13px var(--sans);cursor:pointer;min-height:38px;white-space:nowrap}
+.lb-before[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.lb-x{background:var(--white);border:1px solid var(--line);color:var(--ink);width:42px;height:42px;border-radius:50%;font-size:24px;line-height:1;cursor:pointer;flex:none}
+.lb-stage{position:relative;min-height:0;padding:16px 28px 0}
+.lb-photo{position:relative;height:100%;display:flex;align-items:center;justify-content:center}
+.lb-photo img{display:block;max-width:100%;max-height:100%;object-fit:contain;border-radius:2px;box-shadow:0 18px 50px rgba(20,28,35,.18);transition:opacity .25s ease}
+.lb-photo img.swap{opacity:.2}
+/*cap*/.lb-room{font:500 15px var(--sans);color:var(--muted);margin-left:14px;padding-left:14px;border-left:1px solid var(--line);vertical-align:3px}
+.lb-capbar-old{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(255,255,255,.94);color:var(--ink);font:500 14px var(--sans);padding:8px 16px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.12);white-space:nowrap;pointer-events:none}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:50px;height:50px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.16);transition:background .2s}
+.lb-nav.prev{left:44px}.lb-nav.next{right:44px}
+.lb-nav:hover,.lb-x:hover{background:#fff}
+.lb-thumbs{display:flex;gap:8px;justify-content:center;overflow-x:auto;padding:14px 28px 16px;scrollbar-width:none}
+.lb-thumbs::-webkit-scrollbar{display:none}
+.lb-thumbs button{flex:none;width:84px;height:56px;padding:0;border:0;border-radius:2px;overflow:hidden;cursor:pointer;opacity:.5;background:none;outline-offset:2px;transition:opacity .2s}
+.lb-thumbs button[aria-current=true]{opacity:1;box-shadow:0 0 0 2px var(--bronze)}
+.lb-thumbs button:hover{opacity:.9}
+.lb-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+body.lb-open{overflow:hidden}
+@media (max-width:680px){
+  .ba-frame{aspect-ratio:4/3}
+  .ba-panel{grid-template-columns:1fr;padding:20px}
+  .lb-top{padding:10px 14px}
+  .lb-top h3{font-size:18px}
+  .lb-room{display:block;margin:2px 0 0;padding:0;border:0;font-size:13px;vertical-align:0}
+  .lb-stage{padding:10px 0 0}
+  .lb-photo img{border-radius:0;box-shadow:none}
+  .lb-nav{width:40px;height:40px}.lb-nav.prev{left:8px}.lb-nav.next{right:8px}
+  .lb-before{padding:6px 12px}
+  .lb-count{display:none}
+  .lb-thumbs{justify-content:flex-start;padding:12px 14px}
+  .lb-thumbs button{width:64px;height:44px}
+}
+
+/* Subtle reveal only */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.proj img{transition:none}}
+
+/* Responsive */
+@media (max-width:1020px){
+  .nav ul,.nav-phone{display:none}
+  .menu-btn{display:inline-flex}
+  .nav.open ul{display:flex;flex-direction:column;gap:0;position:absolute;top:78px;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);padding:8px 28px 20px}
+  .nav.open ul a{display:block;padding:14px 0;font-size:17px;border-bottom:1px solid var(--line)}
+  .trust .wrap{grid-template-columns:1fr 1fr}
+  .trust div.item:nth-child(3){border-left:0;padding-left:0}
+  .trust div.item{border-top:1px solid rgba(255,255,255,.12)}
+  .trust div.item:nth-child(-n+2){border-top:0}
+  .svc-grid,.steps{grid-template-columns:1fr 1fr}
+  .svc-cards{grid-template-columns:1fr 1fr}
+  .svc-feature{grid-template-columns:1fr;gap:28px}
+  .svc:nth-child(2){border-right:0}
+  .svc:nth-child(3){padding-left:0}
+  .svc:nth-child(n+3){border-top:1px solid var(--line)}
+  .step:nth-child(3){padding-left:0;border-left:0}
+  .intro .wrap,.area .wrap,.faq .wrap,.contact .wrap,.craft .text{grid-template-columns:1fr;gap:48px}
+  .rev-grid{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:680px){
+  .svc-cards{grid-template-columns:1fr;gap:40px}
+  .svc-feature h3{font-size:28px}
+  body{font-size:16px}
+  section{padding:72px 0}
+  .wrap{padding:0 20px}
+  .nav .btn{display:none}
+  .hero{padding-bottom:56px;min-height:640px}
+  .hero p{font-size:17px}
+  .hero::after{background:linear-gradient(180deg,rgba(15,22,28,.5) 0%,rgba(15,22,28,.62) 55%,rgba(15,22,28,.82) 100%)}
+  .proj-list li{row-gap:4px}
+  .trust strong{font-size:24px}
+  .trust div.item{padding:22px 14px}
+  .trust div.item:nth-child(odd){padding-left:0}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:36px}
+  .svc-grid,.steps{grid-template-columns:1fr}
+  .svc,.svc+.svc{padding:28px 0;border-right:0;border-top:1px solid var(--line)}
+  .step,.step+.step{padding:28px 0 8px;border-left:0}
+  .proj,.proj.lg,.proj.half,.proj.tri{grid-column:1/-1}
+  .proj.lg img{min-height:0;aspect-ratio:4/3}
+  .proj-list li{grid-template-columns:1fr auto;}
+  .proj-list li span:nth-child(2){grid-column:1/-1;grid-row:2;font-size:14.5px}
+  .intro-img figcaption{left:12px;bottom:12px}
+  .craft .wrap{grid-template-columns:1fr}
+  .cities{grid-template-columns:1fr}
+  .cities li:nth-child(odd){padding-right:0;border-right:0}
+  .cities li:nth-child(even){padding-left:0}
+  .row{grid-template-columns:1fr}
+  form{padding:26px 20px}
+  .foot{grid-template-columns:1fr}
+}
+/* ===== Scroll edition ===== */
+:root{--night:#15120F;--night-2:#1b1a18}
+header{background:rgba(21,18,15,.78);border-bottom-color:rgba(255,255,255,.08)}
+header .logo b,header .nav ul a,header .nav-phone{color:#F6F2EA}
+header .nav ul a:hover{color:var(--bronze-light)}
+header .logo small{color:rgba(246,242,234,.6)}
+header .btn-primary{background:var(--bronze-light);color:#15120F}
+header .btn-primary:hover{background:#E2C690}
+header .menu-btn{border-color:rgba(255,255,255,.2)}
+header .menu-btn span,header .menu-btn span::before,header .menu-btn span::after{background:#F6F2EA}
+@media (max-width:1020px){header .nav.open ul{background:var(--night);border-color:rgba(255,255,255,.1)}header .nav.open ul a{border-color:rgba(255,255,255,.1)}}
+
+/* Crane intro */
+.crane{padding:0;background:var(--night);color:#fff}
+.crane-stage{position:relative;height:100vh;height:100svh;overflow:hidden}
+.crane-photo{position:absolute;inset:0;clip-path:inset(46% 30% 46% 30%);opacity:0}
+.crane-photo img{width:100%;height:100%;object-fit:cover}
+.crane-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,22,28,.74) 0%,rgba(15,22,28,.45) 45%,rgba(15,22,28,0) 75%),linear-gradient(180deg,rgba(15,22,28,.35) 0%,rgba(15,22,28,0) 30%,rgba(15,22,28,.55) 100%)}
+.crane-rig{position:absolute;left:0;right:0;top:0;display:flex;flex-direction:column;align-items:center;pointer-events:none;--hw:clamp(130px,14vw,230px)}
+.rig-top{display:flex;flex-direction:column;align-items:center;transform-origin:50% 0}
+.crane-cable{width:var(--hw);height:calc(9vh + 60px);background:url(img/scroll/cable.jpg) center top/100% auto repeat-y;mix-blend-mode:lighten}
+.crane-hook{width:var(--hw);height:auto;mix-blend-mode:lighten;margin-top:-1px}
+.slings{display:block;width:min(92vw,1100px);height:clamp(28px,5vh,56px);margin-top:calc(var(--hw) * -0.085);overflow:visible}
+.slings line{stroke:#7d7466;stroke-width:3;stroke-dasharray:7 4;vector-effect:non-scaling-stroke}
+.crane-word{font:700 clamp(84px,19vw,300px)/.82 var(--serif);letter-spacing:.03em;background:linear-gradient(180deg,#F6E6C2 0%,#D9B67C 38%,#8A6A3F 52%,#C9A36B 70%,#F1DDAF 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 28px 36px rgba(0,0,0,.65));padding-top:.06em;will-change:transform}
+.crane-sub{margin-top:18px;font:600 clamp(11px,1.1vw,14px)/1 var(--sans);letter-spacing:.42em;text-transform:uppercase;color:rgba(246,242,234,.7)}
+.crane-copy{position:absolute;left:0;right:0;bottom:clamp(40px,10vh,96px);z-index:2;opacity:0}
+.crane-copy .eyebrow{color:#E6CFA6}
+.crane-copy h1{font-size:clamp(38px,6vw,76px);max-width:900px;margin-bottom:22px}
+.crane-copy p{font-size:clamp(17px,1.5vw,20px);max-width:600px;color:rgba(255,255,255,.88);margin-bottom:32px}
+.scroll-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font:600 11px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:rgba(246,242,234,.55);display:flex;flex-direction:column;align-items:center;gap:12px}
+.scroll-cue span{width:1px;height:42px;background:linear-gradient(180deg,transparent,var(--bronze-light));animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* Build sequence */
+.build{padding:0;background:var(--night-2);color:#fff}
+.build-stage{position:relative;height:100vh;height:100svh;overflow:hidden}
+.build-canvas,.build-fallback{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:min(92vw,116vh);height:auto;aspect-ratio:16/9;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%)}
+.build-fallback{display:none;object-fit:cover}
+.build-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 55%,transparent 55%,var(--night-2) 92%)}
+.build-head{position:absolute;left:0;right:0;top:clamp(96px,13vh,130px);z-index:2}
+.build-head .eyebrow{color:var(--bronze-light)}
+.build-head h2{text-shadow:0 2px 24px rgba(0,0,0,.8);color:#fff;font-size:clamp(30px,3.8vw,52px);margin:0}
+.build-head h2 em{color:rgba(246,242,234,.5);font-style:italic}
+.build-steps{position:absolute;z-index:2;left:50%;transform:translateX(-50%);bottom:clamp(24px,5vh,48px);width:min(1180px,100%);padding:0 28px;list-style:none;display:grid;grid-template-columns:repeat(4,1fr)}
+.build-steps li{padding:20px 22px 0 0;border-top:1px solid rgba(255,255,255,.16);position:relative;opacity:.32;transition:opacity .5s}
+.build-steps li+li{padding-left:22px}
+.build-steps li::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;background:var(--bronze-light);transform:scaleX(0);transform-origin:left;transition:transform .6s ease}
+.build-steps li.on{opacity:1}.build-steps li.on::before{transform:scaleX(1)}
+.build-steps b{font:400 15px/1 var(--serif);color:var(--bronze-light);display:block;margin-bottom:10px}
+.build-steps h3{color:#fff;font-size:20px}
+.build-steps p{font-size:14.5px;line-height:1.55;color:rgba(255,255,255,.7)}
+.build-meter{position:absolute;z-index:2;right:max(28px,calc((100vw - 1180px)/2 + 28px));top:clamp(96px,13vh,130px);text-align:right}
+.build-pct{display:block;font:400 clamp(56px,8vw,120px)/.9 var(--serif);color:transparent;-webkit-text-stroke:1.2px var(--bronze-light);font-variant-numeric:tabular-nums}
+.build-meter small{font:600 11px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:rgba(246,242,234,.6)}
+.build-meter i{display:block;margin-top:14px;width:160px;height:2px;background:rgba(255,255,255,.14);margin-left:auto}
+.build-meter u{display:block;height:100%;background:var(--bronze-light);transform:scaleX(0);transform-origin:left}
+
+/* Giant marquee */
+.mq{overflow:hidden;padding:56px 0 8px;background:var(--paper);white-space:nowrap}
+.mq-row{display:inline-flex;align-items:center;gap:.35em;font:400 clamp(64px,12vw,190px)/1 var(--serif);letter-spacing:-.02em;will-change:transform}
+.mq-row span{color:transparent;-webkit-text-stroke:1.4px var(--ink)}
+.mq-row span:nth-of-type(2n){color:var(--ink);-webkit-text-stroke:0}
+.mq-row em{color:var(--bronze);font-style:normal}
+
+@media (max-width:760px){
+  .build-canvas{top:47%;width:135vw}
+  .build-head{top:96px}
+  .build-meter{top:auto;bottom:clamp(150px,24vh,210px);right:20px}
+  .build-pct{font-size:52px}
+  .build-meter i{width:100px}
+  .build-steps{display:block;height:120px;bottom:20px}
+  .build-steps li,.build-steps li+li{position:absolute;left:20px;right:20px;top:0;padding:16px 0 0;opacity:0}
+  .build-steps li.on{opacity:1}
+  .crane-copy .hero-ctas .btn{padding:14px 18px;font-size:14px}
+}
+html.no-motion .crane-photo{clip-path:none;opacity:1}
+html.no-motion .crane-rig,html.no-motion .scroll-cue{display:none}
+html.no-motion .crane-copy{opacity:1}
+html.no-motion .build-canvas{display:none}
+html.no-motion .build-fallback{display:block}
+html.no-motion .build-steps li{opacity:1}
+html.no-motion .build-meter{display:none}
+
+
+/* Frame to finished */
+.rise{padding:0;background:#0b1224;color:#fff}
+.rise-stage{position:relative;height:100vh;height:100svh;overflow:hidden}
+.rise-canvas,.rise-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rise-fallback{display:none}
+.rise-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,12,26,.7) 0%,rgba(8,12,26,0) 34%,rgba(8,12,26,0) 62%,rgba(8,12,26,.75) 100%)}
+.rise-copy{position:absolute;left:0;right:0;top:clamp(96px,14vh,140px);z-index:2}
+.rise-copy .eyebrow{color:var(--bronze-light)}
+.rise-copy h2{position:relative;color:#fff;font-size:clamp(32px,4.4vw,60px);text-shadow:0 2px 30px rgba(0,0,0,.6);height:1.2em}
+.rise-copy h2 span{position:absolute;left:0;top:0;white-space:nowrap}
+.rise-b{opacity:0}
+.rise-word{position:absolute;z-index:1;left:0;right:0;bottom:-.16em;text-align:center;font:700 clamp(80px,16vw,260px)/1 var(--serif);letter-spacing:.04em;pointer-events:none}
+.rise-word span{position:absolute;left:0;right:0;bottom:0}
+.w-frame{color:transparent;-webkit-text-stroke:1.5px rgba(233,196,140,.75)}
+.w-home{background:linear-gradient(180deg,#F6E6C2,#C9A36B 60%,#8A6A3F);-webkit-background-clip:text;background-clip:text;color:transparent;clip-path:inset(100% 0 0 0);opacity:.92}
+.rise-list{position:absolute;z-index:2;right:max(28px,calc((100vw - 1180px)/2 + 28px));top:50%;transform:translateY(-50%);list-style:none;text-align:right}
+.rise-list li{text-shadow:0 1px 12px rgba(0,0,0,.9);font:500 15px/1 var(--sans);color:rgba(255,255,255,.4);padding:11px 26px 11px 0;position:relative;transition:color .4s}
+.rise-list li::after{content:"";position:absolute;right:0;top:50%;width:12px;height:12px;margin-top:-6px;border:1.5px solid rgba(255,255,255,.4);border-radius:50%;transition:background .4s,border-color .4s}
+.rise-list li.on{color:#fff}.rise-list li.on::after{background:var(--bronze-light);border-color:var(--bronze-light)}
+@media (max-width:760px){
+  .rise-canvas{object-position:40% 50%}
+  .rise-copy h2{font-size:28px;height:2.4em}.rise-copy h2 span{white-space:normal}
+  .rise-list{top:auto;bottom:clamp(110px,20vh,170px);transform:none;right:16px}
+  .rise-list li{font-size:13px;padding:7px 22px 7px 0}
+}
+html.no-motion .rise-canvas,html.no-motion .rise-word,html.no-motion .rise-a{display:none}
+html.no-motion .rise-fallback{display:block}
+html.no-motion .rise-b{opacity:1;position:static}
+html.no-motion .rise-list li{color:#fff}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <nav class="wrap nav" aria-label="Main">
+    <a class="logo" href="#top" aria-label="Speer Custom Homes, home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="6" fill="#1F2A33"/><path d="M14 30 32 16l18 14" fill="none" stroke="#C9A36B" stroke-width="3.5" stroke-linecap="square"/><text x="32" y="50" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#F6F2EA">S</text></svg>
+      <span><b>SPEER</b><small>CUSTOM HOMES</small></span>
+    </a>
+    <ul id="menu">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#before-after">Before &amp; After</a></li>
+      <li><a href="#process">Our Process</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="nav-phone" href="tel:+15122774153">(512) 277-4153</a>
+      <a class="btn btn-primary" href="#contact">Schedule a Consultation</a>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+<section class="crane" id="top" aria-label="Introduction">
+  <div class="crane-stage">
+    <div class="crane-photo"><img src="img/winding/w03.jpg" alt="Renovated home with white brick, cedar accents and a stone walk under live oaks" fetchpriority="high"></div>
+    <div class="crane-rig" aria-hidden="true">
+      <div class="rig-top">
+        <div class="crane-cable"></div>
+        <img class="crane-hook" src="img/scroll/hook.jpg" alt="">
+        <svg class="slings" viewBox="0 0 100 10" preserveAspectRatio="none"><line x1="42" y1="0" x2="12" y2="10"/><line x1="58" y1="0" x2="88" y2="10"/></svg>
+      </div>
+      <div class="crane-load">
+        <div class="crane-word">SPEER</div>
+        <div class="crane-sub">Custom Homes · Richardson, Texas</div>
+      </div>
+    </div>
+    <div class="crane-copy wrap">
+      <p class="eyebrow">Custom Home Builder · Richardson, Texas</p>
+      <h1>Homes built to be lived in for generations.</h1>
+      <p>Speer Custom Homes designs and builds custom homes, additions and remodels across Richardson, Plano, Dallas and Frisco.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-light" href="#contact">Schedule a Consultation</a>
+        <a class="btn btn-ghost" href="#projects">View Our Work</a>
+      </div>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"><span></span>Scroll to build</div>
+  </div>
+</section>
+
+<section class="trust" aria-label="At a glance">
+  <div class="wrap">
+    <div class="item"><strong><span class="count" data-to="40">40</span>+</strong><span>Permitted projects across North Texas since 2018</span></div>
+    <div class="item"><strong>Licensed</strong><span>General contractor, registered in Plano and Frisco</span></div>
+    <div class="item"><strong><span class="count" data-to="100">100</span></strong><span>BuildZoom score, top 13% of Texas contractors</span></div>
+    <div class="item"><strong>Richardson</strong><span>Locally owned and based, serving the DFW area</span></div>
+  </div>
+</section>
+
+<section class="intro" id="about">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">About the Firm</p>
+      <h2>A builder you can reach, on a project you can trust.</h2>
+      <p class="lede">Speer Custom Homes is a Richardson-based builder focused on a small number of projects at a time, so every home gets the owner's direct attention from the first drawing to the final walkthrough.</p>
+      <p style="margin-top:16px;color:var(--ink-2)">From new construction in Canyon Creek to second-story additions in Frisco, our work is permitted, inspected and built to code in every city we serve. We keep you informed at each stage, keep the jobsite clean, and stand behind what we build.</p>
+      <p class="signature"><span class="ph">[Owner name]</span>, Founder · <span class="ph">[Year founded]</span></p>
+    </div>
+    <figure class="intro-img reveal">
+      <img src="img/murray/hd/m02.jpg" alt="Two-story white custom home with a covered front porch and black-framed windows" loading="lazy">
+      <figcaption><b>Built in Richardson</b>Serving the neighborhoods we live in.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">Services</p><h2>What we build</h2></div>
+      <p class="lede">New homes, remodels, kitchens, baths and additions. One accountable team handles design coordination, permitting and construction.</p>
+    </div>
+    <article class="svc-feature reveal">
+      <figure><img src="img/murray/hd/m01.jpg" alt="Two-story white custom home with black windows and a covered front porch" loading="lazy"></figure>
+      <div class="svc-body">
+        <span class="num">01</span>
+        <h3>Custom Homes</h3>
+        <p>Ground-up homes on your lot, built around how your family lives. We coordinate with your architect or designer, handle permitting, and manage every trade from foundation to final walkthrough.</p>
+        <ul class="svc-list"><li>Design and plan coordination</li><li>Permits, inspections and engineering</li><li>Foundation, framing and full build-out</li><li>Interior selections and finish work</li></ul>
+        <a class="svc-link" href="#projects" data-g="murray">See a custom home &rarr;</a>
+      </div>
+    </article>
+    <div class="svc-cards">
+      <article class="svc-card reveal"><figure><img src="img/colglen/01-exterior-after.jpg" alt="Fully remodeled single-story home exterior" loading="lazy"></figure><span class="num">02</span><h3>Whole-Home Remodels</h3><p>New layouts, new finishes and new exteriors for homes with good bones, managed as one project instead of a dozen.</p><a class="svc-link" href="#projects" data-g="coolglen">See the Coolglen remodel &rarr;</a></article>
+      <article class="svc-card reveal"><figure><img src="img/murray/hd/m14.jpg" alt="White kitchen with a large dark island and brass lantern pendants" loading="lazy"></figure><span class="num">03</span><h3>Kitchen Remodels</h3><p>Opened-up layouts, custom cabinetry, islands, stone counters and lighting, with plumbing and electrical handled in-house by licensed trades.</p></article>
+      <article class="svc-card reveal"><figure><img src="img/ba/primary-bath-after.jpg" alt="Primary bath with freestanding tub inside a large glass-enclosed wet room" loading="lazy"></figure><span class="num">04</span><h3>Bathroom Remodels</h3><p>Primary suites, guest baths and powder rooms: curbless showers, freestanding tubs, tile work and waterproofing done right the first time.</p></article>
+      <article class="svc-card reveal"><figure><img src="img/addition.jpg" alt="New second-story addition matching the original home" loading="lazy"></figure><span class="num">05</span><h3>Additions &amp; Second Stories</h3><p>Primary suites, second stories and new rooms that match the original structure, roofline and materials.</p></article>
+      <article class="svc-card reveal"><figure><img src="img/colglen/31-playroom-1-after.jpg" alt="Bright playroom with a tray ceiling and new white oak floors" loading="lazy"></figure><span class="num">06</span><h3>Attic &amp; Game Room Conversions</h3><p>Turn unused attic and bonus space into game rooms, playrooms and offices, with the framing, insulation and HVAC to make them comfortable.</p></article>
+      <article class="svc-card reveal"><figure><img src="img/murray/hd/m38.jpg" alt="Covered back patio with ceiling fan and outdoor seating" loading="lazy"></figure><span class="num">07</span><h3>Outdoor Living</h3><p>Covered patios, outdoor kitchens and porches built to the same standard as the home they attach to.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="rise" aria-labelledby="rise-h">
+  <div class="rise-stage">
+    <canvas class="rise-canvas" width="1280" height="720" aria-hidden="true"></canvas>
+    <img class="rise-fallback" src="img/scroll/ranch-final.jpg" alt="Finished single-story ranch home with white brick, cedar soffits and glowing steel windows at dusk">
+    <div class="rise-copy wrap">
+      <p class="eyebrow">Framed to finished</p>
+      <h2 id="rise-h"><span class="rise-a">It starts as a frame.</span><span class="rise-b">It ends as your home.</span></h2>
+    </div>
+    <div class="rise-word" aria-hidden="true"><span class="w-frame">FRAME</span><span class="w-home">HOME</span></div>
+    <ul class="rise-list" aria-label="Build stages">
+      <li data-at=".08">Framing</li><li data-at=".22">Roof &amp; sheathing</li><li data-at=".38">Windows &amp; doors</li><li data-at=".55">Brick &amp; cedar</li><li data-at=".72">Lights on</li><li data-at=".86">Landscape</li>
+    </ul>
+  </div>
+</section>
+<div class="mq" aria-hidden="true"><div class="mq-row"><span>Custom Homes</span><em>·</em><span>Additions</span><em>·</em><span>Remodels</span><em>·</em><span>Custom Homes</span><em>·</em><span>Additions</span><em>·</em><span>Remodels</span><em>·</em></div></div>
+<section class="projects" id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">Selected Work</p><h2>Recent projects</h2></div>
+      <p class="lede">Real homes we have built and remodeled. Click a project to see every room.</p>
+    </div>
+    <div class="proj-grid">
+      <div class="proj tri reveal"><a href="#projects" data-g="coolglen" aria-haspopup="dialog"><figure><span class="g-count" data-count="coolglen"></span><img src="img/colglen/01-exterior-after.jpg" alt="Remodeled single-story home with dark board-and-batten siding, painted white brick and new landscaping" loading="lazy"></figure><div class="meta"><div><h3>Coolglen Whole-Home Remodel</h3><p class="tag">Remodel · Every room, inside and out</p></div><span class="loc">Before &amp; after</span></div></a></div>
+      <div class="proj tri reveal"><a href="#projects" data-g="murray" aria-haspopup="dialog"><figure><span class="g-count" data-count="murray"></span><img src="img/murray/hd/m01.jpg" alt="Two-story white custom home with a covered front porch and circle drive" loading="lazy"></figure><div class="meta"><div><h3>The Murray Residence</h3><p class="tag">Custom Home</p></div><span class="loc">View gallery</span></div></a></div>
+      <div class="proj tri reveal"><a href="#projects" data-g="winding" aria-haspopup="dialog"><figure><span class="g-count" data-count="winding"></span><img src="img/winding/w03.jpg" alt="Mid-century ranch home with painted white brick, cedar entry and a slab stone walk under live oaks" loading="lazy"></figure><div class="meta"><div><h3>Winding Hollow Renovation</h3><p class="tag">Remodel · Inside and out</p></div><span class="loc">View gallery</span></div></a></div>
+    </div>
+    <ul class="proj-list reveal" aria-label="More projects">
+      <li><span>New custom home, 6,938 sq ft</span><span>New Construction · Canyon Creek</span><span>Richardson · 2024</span></li>
+      <li><span>New single-family home</span><span>New Construction</span><span>Dallas · 2024</span></li>
+      <li><span>Second-story addition</span><span>Addition</span><span>Frisco · 2026</span></li>
+      <li><span>Attic to game room conversion</span><span>Remodel</span><span>Plano · 2025</span></li>
+      <li><span>Residential addition and remodel</span><span>Addition · Canyon Creek</span><span>Richardson · 2019</span></li>
+      <li><span>Bathroom addition over garage</span><span>Addition</span><span>Plano · 2021</span></li>
+      <li><span>Home additions (two projects)</span><span>Addition</span><span>Dallas · 2018–20</span></li>
+      <li><span>Covered patios</span><span>Outdoor Living</span><span>Richardson · 2021–22</span></li>
+    </ul>
+    <p class="proj-note">More work from public permit records across Richardson, Plano, Dallas and Frisco.</p>
+  </div>
+</section>
+
+
+<section class="ba" id="before-after" aria-labelledby="ba-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">Transformations</p><h2 id="ba-h">Before &amp; after</h2></div>
+      <p class="lede">Real photos from our Coolglen and Winding Hollow remodels. Drag the slider to compare, and pick a room below.</p>
+    </div>
+    <div class="ba-frame reveal" id="baFrame">
+      <img id="baAfter" alt="">
+      <div class="ba-before" id="baBeforeWrap"><img id="baBefore" alt=""></div>
+      <div class="ba-line" aria-hidden="true"><span class="ba-knob"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 6 3 12l6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></div>
+      <span class="ba-tag l">Before</span><span class="ba-tag r">After</span>
+      <input type="range" id="baRange" min="0" max="100" value="50" aria-label="Before and after comparison, drag to reveal">
+    </div>
+    <div class="ba-bar reveal">
+      <p id="baCap" class="ba-cap"></p>
+      <div class="ba-nav"><button type="button" class="ba-arrow" id="baPrev" aria-label="Previous room">&larr;</button><span id="baCount"></span><button type="button" class="ba-arrow" id="baNext" aria-label="Next room">&rarr;</button></div>
+    </div>
+    <div class="ba-tabs reveal" role="tablist" aria-label="Choose a room"></div>
+    <div class="ba-bar2">
+      <button class="btn-link" id="baEdit" type="button" aria-expanded="false" aria-controls="baPanel">Change images</button>
+    </div>
+    <div class="ba-panel" id="baPanel" hidden>
+      <div class="field"><label for="baFileB">Before photo</label><input type="file" id="baFileB" accept="image/*"></div>
+      <div class="field"><label for="baFileA">After photo</label><input type="file" id="baFileA" accept="image/*"></div>
+      <div class="field"><label for="baCapIn">Caption</label><input id="baCapIn" placeholder="e.g. Kitchen remodel, Plano"></div>
+      <div class="ba-actions"><button class="btn btn-primary" type="button" id="baSave">Save</button><button class="btn-link" type="button" id="baReset">Reset to original</button></div>
+      <p class="form-note" style="text-align:left">Images stay in this browser only. Use the same angle for both photos for the best result.</p>
+    </div>
+  </div>
+</section>
+
+<section class="build" id="process" aria-labelledby="build-h">
+  <div class="build-stage">
+    <canvas class="build-canvas" width="1280" height="720" aria-hidden="true"></canvas>
+    <img class="build-fallback" src="img/scroll/house-final.jpg" alt="3D illustration of a finished two-story white brick and limestone home">
+    <div class="build-head wrap">
+      <p class="eyebrow">Our Process</p>
+      <h2 id="build-h">From slab to keys.<br><em>Clear steps, no surprises.</em></h2>
+    </div>
+    <ol class="build-steps">
+      <li data-at="0"><b>01</b><h3>Consultation</h3><p>We meet at your lot or home, talk through goals and budget, and tell you plainly what is realistic.</p></li>
+      <li data-at=".25"><b>02</b><h3>Design &amp; Pricing</h3><p>We coordinate plans with your architect or ours and deliver a detailed, line-item proposal.</p></li>
+      <li data-at=".5"><b>03</b><h3>Permits &amp; Build</h3><p>We pull permits, schedule inspections and manage every trade, with regular updates along the way.</p></li>
+      <li data-at=".78"><b>04</b><h3>Walkthrough</h3><p>A final walkthrough together, a punch list completed promptly, and support after you move in.</p></li>
+    </ol>
+    <div class="build-meter" aria-hidden="true"><span class="build-pct">0</span><small>% built</small><i><u></u></i></div>
+  </div>
+</section>
+
+<section class="craft">
+  <div class="wrap">
+    <div class="text reveal">
+      <div><p class="eyebrow">How We Build</p><h2>The details you see, and the ones you don't.</h2></div>
+      <ul class="checks">
+        <li>Every project permitted and inspected by the city</li>
+        <li>Licensed general contractor with active registrations</li>
+        <li>Insured on every jobsite</li>
+        <li>Direct line to the owner throughout your build</li>
+        <li>Written warranty on workmanship <span class="ph">[confirm terms]</span></li>
+      </ul>
+    </div>
+    <img class="reveal" src="img/colglen/20-library-after.jpg" alt="Library with floor-to-ceiling built-in shelving, skylights and a sliding barn door" loading="lazy">
+    <img class="reveal" src="img/colglen/14-primary-bath-1-after.jpg" alt="Primary bath with white oak vanity and herringbone tile wall" loading="lazy">
+  </div>
+</section>
+
+<section class="reviews" aria-labelledby="rev-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><p class="eyebrow">Client Words</p><h2 id="rev-h">What homeowners say</h2></div>
+    </div>
+    <div class="rev-grid">
+      <figure class="rev reveal"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote><span class="ph">[Client review to be added. A short quote from a homeowner about their build, communication and the finished home.]</span></blockquote><cite><b>[Client name]</b>New home, Richardson</cite></figure>
+      <figure class="rev reveal"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote><span class="ph">[Client review to be added. A quote about an addition that matches the original house.]</span></blockquote><cite><b>[Client name]</b>Addition, Frisco</cite></figure>
+      <figure class="rev reveal"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote><span class="ph">[Client review to be added. A quote about staying on schedule and keeping the site clean.]</span></blockquote><cite><b>[Client name]</b>Remodel, Plano</cite></figure>
+    </div>
+  </div>
+</section>
+
+<section class="area">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Service Area</p>
+      <h2>Building across North Dallas</h2>
+      <p class="lede">Based in Richardson, with completed and permitted work throughout the northern suburbs.</p>
+    </div>
+    <ul class="cities reveal">
+      <li>Richardson <small>Home base</small></li>
+      <li>Plano <small>Licensed</small></li>
+      <li>Dallas <small>New homes</small></li>
+      <li>Frisco <small>Licensed</small></li>
+      <li>Allen <small>&nbsp;</small></li>
+      <li>Prosper &amp; Celina <small>&nbsp;</small></li>
+    </ul>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Questions</p>
+      <h2>Frequently asked</h2>
+      <p class="lede">Don't see your question? Call us, we're happy to talk it through.</p>
+    </div>
+    <div class="reveal">
+      <details><summary>What areas do you build in?</summary><p>We are based in Richardson and build throughout Richardson, Plano, Dallas and Frisco, along with surrounding North Texas cities.</p></details>
+      <details><summary>Can you build on a lot I already own?</summary><p><span class="ph">[Confirm with owner.]</span> Most of our custom homes are built on the client's lot, including teardown and rebuild projects in established neighborhoods.</p></details>
+      <details><summary>Do you handle permits and inspections?</summary><p>Yes. We pull all required permits and schedule every city inspection, from foundation through final.</p></details>
+      <details><summary>How long does a custom home take?</summary><p><span class="ph">[Typical timeline to confirm.]</span> We give you a written schedule with your proposal and update it as the build moves forward.</p></details>
+      <details><summary>Do you take on additions and remodels?</summary><p>Yes. Second-story additions, attic conversions, bathroom additions, patios and full remodels are a regular part of our work.</p></details>
+      <details><summary>How do we get started?</summary><p>Send a note below or call us. We'll set up a no-obligation consultation at your home or lot.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="mq" aria-hidden="true"><div class="mq-row rev"><span>Richardson</span><em>·</em><span>Plano</span><em>·</em><span>Dallas · Frisco</span><em>·</em><span>Richardson</span><em>·</em><span>Plano</span><em>·</em><span>Dallas · Frisco</span><em>·</em></div></div>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-info reveal">
+      <p class="eyebrow">Contact</p>
+      <h2>Let's talk about your home.</h2>
+      <p class="lede">Tell us a little about your project and we'll be in touch within one business day.</p>
+      <dl>
+        <div><dt>Phone</dt><dd><a href="tel:+15122774153">(512) 277-4153</a></dd></div>
+        <div><dt>Email</dt><dd><span class="ph">[email@speercustomhomes.com]</span></dd></div>
+        <div><dt>Office</dt><dd>Richardson, Texas</dd></div>
+        <div><dt>Hours</dt><dd><span class="ph">[Office hours]</span></dd></div>
+      </dl>
+    </div>
+    <form class="reveal" id="lead" novalidate>
+      <div class="fields">
+        <div class="row">
+          <div class="field"><label for="n">Name</label><input id="n" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="p">Phone</label><input id="p" name="phone" type="tel" autocomplete="tel"></div>
+        </div>
+        <div class="field"><label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email" required></div>
+        <div class="row">
+          <div class="field"><label for="t">Project type</label><select id="t" name="type"><option>New custom home</option><option>Addition</option><option>Remodel</option><option>Outdoor living</option><option>Other</option></select></div>
+          <div class="field"><label for="c">City</label><input id="c" name="city" placeholder="e.g. Richardson"></div>
+        </div>
+        <div class="field"><label for="m">About your project</label><textarea id="m" name="message" placeholder="Lot status, size, timing, anything helpful"></textarea></div>
+        <button class="btn btn-primary" type="submit">Request a Consultation</button>
+        <p class="form-note">Demo form. Messages are not sent yet.</p>
+      </div>
+      <div class="form-done" role="status"><h3>Thank you.</h3><p>We'll be in touch within one business day.</p></div>
+    </form>
+  </div>
+</section>
+</main>
+
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+  <div class="lb-top">
+    <div><p class="lb-eye" id="lbMeta"></p><h3><span id="lbTitle"></span><span class="lb-room" id="lbCap"></span></h3></div>
+    <div class="lb-right"><button type="button" class="lb-before" id="lbBefore" aria-pressed="false" hidden>Show before</button><span class="lb-count" id="lbCount"></span><button class="lb-x" id="lbClose" type="button" aria-label="Close gallery">&times;</button></div>
+  </div>
+  <div class="lb-stage">
+    <div class="lb-photo"><img id="lbImg" alt=""></div>
+    <button class="lb-nav prev" id="lbPrev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    <button class="lb-nav next" id="lbNext" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" width="22" height="22"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+  </div>
+  <div class="lb-thumbs" id="lbThumbs"></div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="6" fill="#2A3742"/><path d="M14 30 32 16l18 14" fill="none" stroke="#C9A36B" stroke-width="3.5" stroke-linecap="square"/><text x="32" y="50" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#F6F2EA">S</text></svg><span><b>SPEER</b><small>CUSTOM HOMES</small></span></a>
+        <p style="margin-top:18px;max-width:300px">Custom homes, additions and remodels in Richardson and across North Dallas.</p>
+      </div>
+      <div><h4>Explore</h4><ul><li><a href="#projects">Projects</a></li><li><a href="#services">Services</a></li><li><a href="#process">Our Process</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h4>Service Area</h4><ul><li>Richardson</li><li>Plano</li><li>Dallas</li><li>Frisco</li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="tel:+15122774153">(512) 277-4153</a></li><li>Richardson, Texas</li><li><a href="#contact">Request a consultation</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© <span id="yr">2026</span> Speer Custom Homes, LLC. All rights reserved.</span><span>Licensed general contractor · Plano #21418 · Frisco #R11-0084</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.querySelector('.nav'),btn=document.querySelector('.menu-btn');
+  btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
+  document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false')})});
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el){io.observe(el)});
+  } else els.forEach(function(el){el.classList.add('in')});
+
+  /* ---------- Project galleries: add photos to each home's list ---------- */
+  var CG=[['01-exterior',"Exterior"],['02-front-door',"Front entry"],['05-family-room-1',"Living room"],['06-family-room-2',"Great room"],['07-kitchen-1',"Kitchen"],['10-kitchen-4',"Kitchen island"],['13-primary-bedroom',"Primary bedroom"],['15-primary-bath-2',"Primary bath"],['16-primary-closet',"Primary closet"],['20-library',"Library"],['31-playroom-1',"Playroom"],['23-laundry-1',"Laundry room"]],
+    MU=[['m02',"Front porch and entry"],['m01',"Front elevation"],['m07',"Living room"],['m10',"Family room"],['m11',"Dining room"],['m14',"Kitchen"],['m16',"Kitchen"],['m22',"Primary bedroom"],['m24',"Primary bath"],['m31',"Bath"],['m38',"Covered patio"],['m40',"Backyard"]],
+    BA=[['exterior',"Exterior"],['entry',"Front entry"],['living',"Living room"],['great-room',"Great room"],['kitchen',"Kitchen"],['primary-bath',"Primary bath"],['wh-living',"Living room",'Winding Hollow'],['wh-kitchen',"Kitchen",'Winding Hollow']];
+  var HDB=['01-exterior','23-laundry-1','02-front-door','05-family-room-1','06-family-room-2','07-kitchen-1','10-kitchen-4','13-primary-bedroom','15-primary-bath-2','16-primary-closet','20-library','31-playroom-1'];
+  var GALLERIES={
+    coolglen:{title:'Coolglen Whole-Home Remodel',meta:'Whole-home remodel',photos:CG.map(function(r){return {src:'img/colglen/'+r[0]+'-after.jpg',thumb:'img/colglen/t/'+r[0]+'-after.jpg',before:(HDB.indexOf(r[0])>-1?'img/colglen/hd/':'img/colglen/')+r[0]+'-before.jpg',cap:r[1]}})},
+    winding:{title:'Winding Hollow Renovation',meta:'Remodel · Use Show before to compare',photos:[['w03','Front walk and entry'],['w04','Cedar-clad entry court','b09'],['w05','Living room','b11'],['w07','Living room and backyard views','b02'],['w12','Kitchen','b10'],['w13','Kitchen and dining','b14'],['w10','Breakfast room','b06'],['w14','Game room, formerly the dining room','b07'],['w18','Study','b03'],['w22','Primary bedroom','b08'],['w24','Primary vanity','b05'],['w25','Primary bath','b12'],['w38','Pool and spa'],['w40','Covered patio']].map(function(r){return {src:'img/winding/'+r[0]+'.jpg',thumb:'img/winding/t/'+r[0]+'.jpg',before:r[2]?'img/winding/b/'+r[2]+'.jpg':null,cap:r[1]}})},
+    murray:{title:'The Murray Residence',meta:'Custom Home',photos:MU.map(function(r){return {src:'img/murray/hd/'+r[0]+'.jpg',thumb:'img/murray/hd/t/'+r[0]+'.jpg',cap:r[1]}})}
+  };
+  var lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbCap=document.getElementById('lbCap'),lbThumbs=document.getElementById('lbThumbs'),cur=null,idx=0,lastFocus=null;
+  document.querySelectorAll('[data-count]').forEach(function(el){var g=GALLERIES[el.dataset.count];el.textContent=g?g.photos.length+' photos':''});
+  var lbB=document.getElementById('lbBefore'),showB=false;
+  var lbCount=document.getElementById('lbCount');
+  function show(i,keep){var ph=cur.photos;if(!keep)showB=false;idx=(i+ph.length)%ph.length;var p=ph[idx],want=showB&&p.before?p.before:p.src;
+    lbImg.classList.add('swap');var pre=new Image();pre.onload=pre.onerror=function(){if(lbImg.dataset.want!==want)return;lbImg.src=want;lbImg.classList.remove('swap')};lbImg.dataset.want=want;pre.src=want;
+    lbImg.alt=(showB?'Before: ':'')+p.cap;lbCap.textContent=(showB?'Before · ':'')+p.cap;lbCount.textContent=(idx+1)+' / '+ph.length;
+    lbB.hidden=!p.before;lbB.textContent=showB?'Show after':'Show before';lbB.setAttribute('aria-pressed',showB);
+    lbThumbs.querySelectorAll('button').forEach(function(b,j){b.setAttribute('aria-current',j===idx);if(j===idx&&lbThumbs.scrollWidth>lbThumbs.clientWidth)lbThumbs.scrollTo({left:b.offsetLeft-lbThumbs.clientWidth/2+b.clientWidth/2,behavior:'smooth'})});
+    [1,-1].forEach(function(d){var n=ph[(idx+d+ph.length)%ph.length];(new Image()).src=n.src});}
+  function openG(key){cur=GALLERIES[key];if(!cur)return;lastFocus=document.activeElement;
+    document.getElementById('lbTitle').textContent=cur.title;document.getElementById('lbMeta').textContent=cur.meta;
+    lbThumbs.innerHTML=cur.photos.map(function(p,j){return '<button type="button" aria-label="Photo '+(j+1)+'"><img src="'+(p.thumb||p.src)+'" alt="" loading="lazy"></button>'}).join('');
+    lbThumbs.querySelectorAll('button').forEach(function(b,j){b.addEventListener('click',function(){show(j)})});
+    lb.hidden=false;document.body.classList.add('lb-open');show(0);document.getElementById('lbClose').focus();}
+  function closeG(){lb.hidden=true;document.body.classList.remove('lb-open');if(lastFocus)lastFocus.focus();}
+  document.querySelectorAll('[data-g]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();openG(a.dataset.g)})});
+  document.getElementById('lbClose').addEventListener('click',closeG);
+  lbB.addEventListener('click',function(){showB=!showB;show(idx,true);});
+  document.getElementById('lbPrev').addEventListener('click',function(){show(idx-1)});
+  document.getElementById('lbNext').addEventListener('click',function(){show(idx+1)});
+  lb.addEventListener('click',function(e){if(e.target===lb)closeG()});
+  document.addEventListener('keydown',function(e){if(lb.hidden)return;
+    if(e.key==='Escape')closeG();else if(e.key==='ArrowLeft')show(idx-1);else if(e.key==='ArrowRight')show(idx+1);
+    else if(e.key==='Tab'){var f=lb.querySelectorAll('button');if(!f.length)return;var first=f[0],last=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+  var tx=null;lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(idx+(dx<0?1:-1));tx=null});
+
+  /* ---------- Before & after ---------- */
+  var PAIRS=BA.map(function(r){return {id:'ba-'+r[0],label:(r[2]?r[2]+' · ':'')+r[1],before:'img/ba/'+r[0]+'-before.jpg',after:'img/ba/'+r[0]+'-after.jpg',thumb:'img/ba/t/'+r[0]+'-after.jpg',cap:(r[2]||'Coolglen')+' remodel · '+r[1]}});
+  var frame=document.getElementById('baFrame'),range=document.getElementById('baRange'),bImg=document.getElementById('baBefore'),aImg=document.getElementById('baAfter'),capEl=document.getElementById('baCap'),tabs=document.querySelector('.ba-tabs'),pi=0,custom={};
+  var DB=null;
+  try{var rq=indexedDB.open('speer-ba',1);rq.onupgradeneeded=function(){rq.result.createObjectStore('pairs')};
+    rq.onsuccess=function(){DB=rq.result;try{var t=DB.transaction('pairs').objectStore('pairs').getAll(),k=DB.transaction('pairs').objectStore('pairs').getAllKeys();
+      k.onsuccess=function(){t.onsuccess=function(){k.result.forEach(function(key,j){custom[key]=t.result[j]});renderBA()}}}catch(e){}}}catch(e){}
+  function url(v){return v instanceof Blob?URL.createObjectURL(v):v}
+  function renderBA(){var p=PAIRS[pi],c=custom[p.id]||{};
+    bImg.src=url(c.before||p.before);aImg.src=url(c.after||p.after);
+    bImg.alt='Before: '+(c.cap||p.label);aImg.alt='After: '+(c.cap||p.label);capEl.textContent=c.cap||p.cap;
+    tabs.querySelectorAll('button').forEach(function(b,j){b.setAttribute('aria-selected',j===pi);if(j===pi&&tabs.scrollWidth>tabs.clientWidth){tabs.scrollTo({left:b.offsetLeft-tabs.clientWidth/2+b.clientWidth/2,behavior:'smooth'})}});
+    document.getElementById('baCount').textContent=(pi+1)+' of '+PAIRS.length;}
+  tabs.innerHTML=PAIRS.map(function(p,j){return '<button type="button" role="tab"><img src="'+p.thumb+'" alt="" loading="lazy"><span>'+p.label+'</span></button>'}).join('');
+  tabs.querySelectorAll('button').forEach(function(b,j){b.addEventListener('click',function(){pi=j;renderBA()})});
+  function setPos(v){frame.style.setProperty('--pos',v+'%')}
+  range.addEventListener('input',function(){setPos(range.value)});
+  document.getElementById('baPrev').addEventListener('click',function(){pi=(pi-1+PAIRS.length)%PAIRS.length;renderBA()});
+  document.getElementById('baNext').addEventListener('click',function(){pi=(pi+1)%PAIRS.length;renderBA()});
+  renderBA();
+  var panel=document.getElementById('baPanel'),edit=document.getElementById('baEdit');
+  edit.addEventListener('click',function(){panel.hidden=!panel.hidden;edit.setAttribute('aria-expanded',!panel.hidden);
+    document.getElementById('baCapIn').value=(custom[PAIRS[pi].id]||{}).cap||''});
+  function store(id,val){try{if(!DB)return;var tx=DB.transaction('pairs','readwrite').objectStore('pairs');if(val)tx.put(val,id);else tx.delete(id)}catch(e){}}
+  document.getElementById('baSave').addEventListener('click',function(){var id=PAIRS[pi].id,c=Object.assign({},custom[id]||{}),fb=document.getElementById('baFileB').files[0],fa=document.getElementById('baFileA').files[0],cp=document.getElementById('baCapIn').value.trim();
+    if(fb)c.before=fb;if(fa)c.after=fa;c.cap=cp||c.cap;custom[id]=c;store(id,c);renderBA();
+    document.getElementById('baFileB').value='';document.getElementById('baFileA').value='';panel.hidden=true;edit.setAttribute('aria-expanded','false');});
+  document.getElementById('baReset').addEventListener('click',function(){var id=PAIRS[pi].id;delete custom[id];store(id,null);renderBA();panel.hidden=true;edit.setAttribute('aria-expanded','false')});
+
+  /* Owner control room: tap the logo 5 times quickly */
+  var taps=[];document.querySelectorAll('.logo').forEach(function(l){l.addEventListener('click',function(e){var t=Date.now();taps=taps.filter(function(x){return t-x<2000});taps.push(t);if(taps.length>=5){e.preventDefault();taps=[];location.href='control.html'}})});
+  var f=document.getElementById('lead');
+  f.addEventListener('submit',function(e){e.preventDefault();if(!f.reportValidity())return;f.classList.add('sent')});
+})();
+</script>
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var root=document.documentElement;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!window.gsap||!window.ScrollTrigger){root.classList.add('no-motion');return}
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* --- Crane intro --- */
+  var rig=document.querySelector('.crane-rig'),top=rig.querySelector('.rig-top'),load=rig.querySelector('.crane-load'),
+      word=rig.querySelector('.crane-word'),sub=rig.querySelector('.crane-sub'),slings=rig.querySelector('.slings'),
+      hook=rig.querySelector('.crane-hook');
+  function fitSlings(){ // aim the slings from the hook's spreader bar to the ends of the word
+    var sw=slings.getBoundingClientRect().width,hw=hook.getBoundingClientRect().width,ww=word.getBoundingClientRect().width;
+    if(!sw)return;var a=50-46*hw/sw,b=50-(ww/2-ww*0.06)/sw*100;var L=slings.querySelectorAll('line');
+    L[0].setAttribute('x1',a);L[0].setAttribute('x2',b);L[1].setAttribute('x1',100-a);L[1].setAttribute('x2',100-b);
+  }
+  fitSlings();window.addEventListener('resize',fitSlings);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitSlings);
+
+  var drop=gsap.timeline({delay:.2});
+  drop.from(rig,{yPercent:-120,duration:1.9,ease:'power3.out'})
+      .fromTo(rig,{rotation:3},{rotation:0,duration:2.6,ease:'elastic.out(1,0.35)',transformOrigin:'50% '+(-0.4*innerHeight)+'px'},0.6)
+      .from('.scroll-cue',{opacity:0,y:10,duration:.6},1.6);
+
+  var intro=gsap.timeline({scrollTrigger:{trigger:'.crane-stage',start:'top top',end:'+=170%',pin:true,scrub:1}});
+  intro.to('.scroll-cue',{opacity:0,duration:.05},0)
+       .to(rig,{y:'8vh',duration:.25,ease:'power1.inOut'},0)                 // lower the load
+       .to(top,{y:'-120vh',duration:.3,ease:'power2.in'},.28)               // hook releases and lifts away
+       .to(sub,{opacity:0,duration:.1},.3)
+       .to('.crane-photo',{opacity:1,clipPath:'inset(0% 0% 0% 0%)',duration:.4,ease:'power2.inOut'},.45)
+       .to(word,{scale:7,opacity:0,duration:.45,ease:'power2.in',transformOrigin:'50% 55%'},.42) // fly through the letters
+       .to('.crane-copy',{opacity:1,duration:.2},.78)
+       .from('.crane-copy > *',{y:40,stagger:.04,duration:.2},.78);
+
+  /* --- House builds itself --- */
+  var canvas=document.querySelector('.build-canvas'),ctx=canvas.getContext('2d'),N=97,frames=new Array(N),cur=-1;
+  function src(i){return 'img/scroll/build/f'+String(i+1).padStart(3,'0')+'.jpg'}
+  function draw(i){
+    i=Math.max(0,Math.min(N-1,Math.round(i)));
+    var k=i;while(k>0&&!(frames[k]&&frames[k].complete&&frames[k].naturalWidth))k--; // nearest loaded frame
+    var im=frames[k];if(!im||!im.complete||!im.naturalWidth||k===cur)return;
+    cur=k;ctx.drawImage(im,0,0,canvas.width,canvas.height);
+  }
+  function loadFrame(i,cb){var im=new Image();im.decoding='async';im.onload=cb||null;im.src=src(i);frames[i]=im}
+  loadFrame(0,function(){draw(0)});
+  // load every 8th frame first, then fill in, so fast scrollers still see motion
+  var order=[];for(var s=8;s>=1;s=s/2|0){for(var i=0;i<N;i+=s)if(order.indexOf(i)<0)order.push(i);if(s===1)break}
+  var q=order.slice(1);function next(){var i=q.shift();if(i===undefined)return;loadFrame(i,function(){draw(state.f);next()})}
+  for(var c=0;c<6;c++)next();
+
+  var state={f:0},steps=[].slice.call(document.querySelectorAll('.build-steps li')),pct=document.querySelector('.build-pct'),bar=document.querySelector('.build-meter u');
+  function setStep(p){var on=0;steps.forEach(function(li,i){if(p>=parseFloat(li.dataset.at))on=i});steps.forEach(function(li,i){li.classList.toggle('on',i===on)})}
+  setStep(0);
+  gsap.timeline({scrollTrigger:{trigger:'.build-stage',start:'top top',end:'+=320%',pin:true,scrub:.6,
+      onUpdate:function(st){var p=st.progress;pct.textContent=Math.round(p*100);bar.style.transform='scaleX('+p+')';setStep(p)}}})
+    .to(state,{f:N-1,ease:'none',duration:1,onUpdate:function(){draw(state.f)}},0)
+    .from('.build-head',{y:30,opacity:0,duration:.08},0);
+
+  /* --- Giant marquee text --- */
+  document.querySelectorAll('.mq-row').forEach(function(r){
+    var rev=r.classList.contains('rev');
+    gsap.fromTo(r,{xPercent:rev?-35:0},{xPercent:rev?0:-35,ease:'none',scrollTrigger:{trigger:r.parentNode,start:'top bottom',end:'bottom top',scrub:true}});
+  });
+
+  /* --- Counters --- */
+  document.querySelectorAll('.count').forEach(function(el){
+    var o={v:0},to=+el.dataset.to;
+    gsap.to(o,{v:to,duration:1.6,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 90%',once:true},onUpdate:function(){el.textContent=Math.round(o.v)}});
+  });
+
+  /* --- Photos open up as they scroll in --- */
+  gsap.utils.toArray('.projects img, .services img, .intro img, .craft img').forEach(function(im){
+    gsap.fromTo(im,{clipPath:'inset(12% 8% 12% 8%)',scale:1.12},{clipPath:'inset(0% 0% 0% 0%)',scale:1,ease:'power2.out',
+      scrollTrigger:{trigger:im,start:'top 92%',end:'top 45%',scrub:.8}});
+  });
+
+  /* --- Frame becomes the finished house --- */
+  (function(){
+    var cv=document.querySelector('.rise-canvas');if(!cv)return;
+    var cx=cv.getContext('2d'),M=97,fr=new Array(M),st={f:0},last=-1;
+    function u(i){return 'img/scroll/rise/r'+String(i+1).padStart(3,'0')+'.jpg'}
+    function paint(i){i=Math.round(i);var k=i;while(k>0&&!(fr[k]&&fr[k].complete&&fr[k].naturalWidth))k--;var im=fr[k];if(!im||!im.naturalWidth||k===last)return;last=k;cx.drawImage(im,0,0,cv.width,cv.height)}
+    function get(i,cb){var im=new Image();im.decoding='async';im.onload=cb;im.src=u(i);fr[i]=im}
+    var started=false;
+    function start(){if(started)return;started=true;get(0,function(){paint(0)});
+      var ord=[];[8,4,2,1].forEach(function(s){for(var i=0;i<M;i+=s)if(ord.indexOf(i)<0)ord.push(i)});ord.shift();
+      function nx(){var i=ord.shift();if(i===undefined)return;get(i,function(){paint(st.f);nx()})}for(var c=0;c<6;c++)nx()}
+    ScrollTrigger.create({trigger:'.rise',start:'top 250%',once:true,onEnter:start});
+    var lis=[].slice.call(document.querySelectorAll('.rise-list li'));
+    gsap.timeline({scrollTrigger:{trigger:'.rise-stage',start:'top top',end:'+=300%',pin:true,scrub:.6,
+        onUpdate:function(t){lis.forEach(function(li){li.classList.toggle('on',t.progress>=parseFloat(li.dataset.at))})}}})
+      .to(st,{f:M-1,ease:'none',duration:1,onUpdate:function(){paint(st.f)}},0)
+      .to('.rise-a',{opacity:0,y:-20,duration:.08},.45)
+      .fromTo('.rise-b',{opacity:0,y:20},{opacity:1,y:0,duration:.08},.5)
+      .to('.w-home',{clipPath:'inset(0% 0 0 0)',ease:'none',duration:.75},.2)
+      .to('.w-frame',{opacity:.25,duration:.6},.3);
+  })();
+  window.addEventListener('load',function(){ScrollTrigger.refresh()});
+})();
+
+</script>
+</body>
+</html>
