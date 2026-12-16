@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<!-- Image notes (animated edition): img/build/01-foundation, 02-framing, 03-exterior and 05-living, plus video/build-film*.mp4 (3 chained 8s Seedance clips), are AI-generated
+     illustrations (one locked camera angle), and 04-interior is img/living.jpg. They are NOT photos of a real Speer
+     project; the hero labels them "Illustrative renderings". Swap in real build-progress photos when available. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control Room · Speer Custom Homes</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F6F2EA;--paper-2:#EDE7DC;--white:#FFFDF9;--ink:#1F2A33;--ink-2:#44505A;--muted:#6B747C;--line:#DDD5C8;--bronze:#8A6A3F;--bronze-l:#C9A36B;--hot:#A3352B;--hot-bg:#F8E6E2;--ok:#2F6B4A;--ok-bg:#E3F0E7;--serif:"Libre Caslon Text",Georgia,serif;--sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font:15px/1.55 var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.2}
+
+/* PIN gate */
+.gate{position:fixed;inset:0;background:var(--ink);display:flex;align-items:center;justify-content:center;z-index:10;padding:20px}
+.gate form{background:var(--white);padding:40px 36px;border-radius:6px;width:100%;max-width:360px;text-align:center}
+.gate h1{font-size:24px;margin:16px 0 6px}
+.gate p{color:var(--muted);font-size:14px;margin-bottom:22px}
+.gate input{width:100%;font-size:26px;letter-spacing:.5em;text-align:center;padding:12px;border:1px solid var(--line);border-radius:4px;background:var(--paper)}
+.gate .err{color:var(--hot);font-size:14px;min-height:22px;margin-top:10px}
+.gate button{width:100%;margin-top:6px}
+.gate a{display:inline-block;margin-top:16px;font-size:14px;color:var(--muted)}
+body.locked .app{display:none}
+.gate[hidden],[hidden]{display:none !important}
+
+/* Top bar */
+.top{background:var(--ink);color:#fff}
+.top .in{max-width:1320px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:34px;height:34px}
+.brand b{display:block;font:700 16px/1 var(--serif);letter-spacing:.12em}
+.brand small{display:block;font-size:11px;letter-spacing:.2em;color:rgba(255,255,255,.55);margin-top:4px;text-transform:uppercase}
+.top-r{display:flex;align-items:center;gap:14px;font-size:14px;color:rgba(255,255,255,.75)}
+.top-r a,.top-r button{color:#fff;background:none;border:1px solid rgba(255,255,255,.3);border-radius:4px;padding:8px 14px;text-decoration:none;font-size:14px;min-height:40px}
+.demo{background:#FFF1C9;color:#5E4500;font-size:13.5px;text-align:center;padding:9px 16px}
+
+main{max-width:1320px;margin:0 auto;padding:28px 24px 60px}
+.hello{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.hello h1{font-size:30px}
+.hello p{color:var(--muted)}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:24px}
+.stat{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:18px 20px}
+.stat b{display:block;font:400 34px/1 var(--serif);margin-bottom:6px}
+.stat span{font-size:13.5px;color:var(--muted)}
+.stat.hot b{color:var(--hot)}
+
+
+/* Schedule */
+.sched{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:22px 24px;margin-bottom:26px}
+.sched-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.sched-h h2{font-size:22px}
+.sched-h p{font-size:14px;color:var(--muted)}
+.prog{height:6px;background:var(--paper-2);border-radius:3px;margin-bottom:16px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ok);width:0}
+.stops{list-style:none;display:grid;gap:0}
+.stop{display:grid;grid-template-columns:86px 18px minmax(0,1fr) auto;gap:14px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.stop:first-child{border-top:0}
+.stop .tm{font-weight:700;font-size:15px;padding-top:1px}
+.stop .dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--bronze);margin-top:4px;background:var(--white)}
+.stop.now .dot{background:var(--bronze);box-shadow:0 0 0 4px rgba(138,106,63,.18)}
+.stop.ok .dot{background:var(--ok);border-color:var(--ok)}
+.stop.ok .place,.stop.ok .why{color:var(--muted)}
+.stop .place{font-weight:600}
+.stop .why{font-size:14px;color:var(--ink-2)}
+.stop .meta{font-size:13px;color:var(--muted);margin-top:2px}
+.stop .meta a{color:var(--bronze);font-weight:600}
+.stop .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.stop .acts .btn{min-height:40px;padding:8px 12px;font-size:13px}
+.add-stop{display:grid;grid-template-columns:120px minmax(0,1.2fr) minmax(0,1.6fr) auto;gap:8px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+.add-stop input{border:1px solid var(--line);border-radius:5px;padding:10px 12px;background:var(--paper);font-size:16px;min-height:44px}
+@media (max-width:760px){
+  .stop{grid-template-columns:74px 14px minmax(0,1fr)}
+  .stop .acts{grid-column:3;justify-content:flex-start}
+  .add-stop{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Tabs + tools */
+.bar{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.tabs{display:flex;gap:6px;background:var(--paper-2);padding:4px;border-radius:8px}
+.tabs button{border:0;background:none;padding:10px 16px;border-radius:6px;font-weight:600;font-size:14px;color:var(--ink-2);min-height:42px;display:flex;gap:8px;align-items:center}
+.tabs button[aria-selected=true]{background:var(--white);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tabs .n{background:var(--ink);color:#fff;font-size:12px;border-radius:999px;padding:1px 8px}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.tools input,.tools select{border:1px solid var(--line);background:var(--white);border-radius:6px;padding:10px 12px;font-size:16px;min-height:44px}
+.tools input{width:240px}
+
+/* Split */
+.split{display:grid;grid-template-columns:400px minmax(0,1fr);gap:18px;align-items:start}
+.list{background:var(--white);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.item{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:16px 18px;position:relative}
+.item:last-child{border-bottom:0}
+.item:hover{background:var(--paper)}
+.item[aria-current=true]{background:var(--paper-2);box-shadow:inset 3px 0 0 var(--bronze)}
+.item .r1{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.item .who{font-weight:600;font-size:15.5px}
+.item .when{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.item .what{font-size:14px;color:var(--ink-2);margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tag{font-size:11.5px;font-weight:600;letter-spacing:.03em;padding:3px 8px;border-radius:3px;background:var(--paper-2);color:var(--ink-2)}
+.tag.hot{background:var(--hot-bg);color:var(--hot)}
+.tag.ok{background:var(--ok-bg);color:var(--ok)}
+.tag.vm{background:#E6ECF2;color:#2D4A63}
+.empty{padding:40px 20px;text-align:center;color:var(--muted)}
+
+.detail{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:28px 30px;position:sticky;top:16px}
+.d-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.d-head h2{font-size:26px}
+.d-head .sub{color:var(--muted);font-size:14px;margin-top:4px}
+.contact{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:15px}
+.contact a{color:var(--ink);font-weight:600}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--white);border-radius:5px;padding:10px 16px;font-weight:600;font-size:14px;min-height:44px;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:8px}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.good{background:var(--ok);color:#fff;border-color:var(--ok)}
+.btn:hover{filter:brightness(.96)}
+.sum{margin-top:22px;background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--bronze);border-radius:4px;padding:18px 20px}
+.sum h3{font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--bronze);margin-bottom:10px}
+.sum p.lead{font:400 18px/1.5 var(--serif);margin-bottom:14px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}
+.facts dt{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.facts dd{font-size:15px}
+.sec{margin-top:22px}
+.sec h3{font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.transcript{font-size:14.5px;color:var(--ink-2);background:var(--paper);border-radius:4px;padding:14px 16px;white-space:pre-wrap}
+details summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--bronze);padding:6px 0;min-height:36px}
+.audio{display:flex;align-items:center;gap:12px;background:var(--paper);border-radius:4px;padding:10px 14px;font-size:14px;color:var(--muted)}
+.audio .bar2{flex:1;height:4px;background:var(--line);border-radius:2px;position:relative}
+.audio .bar2::after{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:var(--bronze)}
+textarea{width:100%;min-height:90px;border:1px solid var(--line);border-radius:5px;padding:12px;background:var(--paper);font-size:16px;resize:vertical}
+.notes li{list-style:none;font-size:14px;border-bottom:1px solid var(--line);padding:8px 0;color:var(--ink-2)}
+.notes li small{color:var(--muted);display:block;font-size:12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:6px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+.toast.on{opacity:1}
+.back{display:none}
+
+@media (max-width:980px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .split{grid-template-columns:minmax(0,1fr)}
+  .detail{position:static;display:none}
+  .split.show-d .list{display:none}
+  .split.show-d .detail{display:block}
+  .back{display:inline-flex;margin-bottom:14px}
+  .tools input{width:100%}
+  .tools{width:100%}
+}
+@media (max-width:560px){
+  main{padding:20px 14px 50px}
+  .detail{padding:20px 18px}
+  .facts{grid-template-columns:minmax(0,1fr)}
+  .top-r .date{display:none}
+  .tabs{width:100%}.tabs button{flex:1;justify-content:center;padding:10px 6px}
+}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body class="locked">
+
+<div class="gate" id="gate">
+  <form id="pinForm" autocomplete="off">
+    <svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true"><rect width="64" height="64" rx="8" fill="#1F2A33"/><path d="M14 30 32 16l18 14" fill="none" stroke="#C9A36B" stroke-width="3.5" stroke-linecap="square"/><text x="32" y="50" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#F6F2EA">S</text></svg>
+    <h1>Control Room</h1>
+    <p>Enter your PIN to continue.</p>
+    <label for="pin" class="sr" style="position:absolute;left:-999px">PIN</label>
+    <input id="pin" inputmode="numeric" maxlength="6" type="password" autofocus>
+    <div class="err" id="pinErr" role="alert"></div>
+    <button class="btn primary" type="submit" style="justify-content:center">Unlock</button>
+    <a href="index.html">Back to website</a>
+  </form>
+</div>
+
+<div class="app">
+  <header class="top"><div class="in">
+    <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="6" fill="#2A3742"/><path d="M14 30 32 16l18 14" fill="none" stroke="#C9A36B" stroke-width="3.5" stroke-linecap="square"/><text x="32" y="50" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#F6F2EA">S</text></svg><span><b>SPEER</b><small>Control Room</small></span></div>
+    <div class="top-r"><span class="date" id="today"></span><button type="button" id="resetDemo">Reset demo</button><a href="index.html">View website</a><button type="button" id="lock">Lock</button></div>
+  </div></header>
+  <div class="demo">Demo data. At launch this connects to the business phone line and email inbox, and voicemails are summarized automatically.</div>
+
+  <main>
+    <div class="hello"><div><h1 id="greet">Good morning.</h1><p id="greetSub"></p></div></div>
+
+    <div class="stats" id="stats"></div>
+
+
+    <section class="sched" aria-labelledby="schedH">
+      <div class="sched-h"><div><h2 id="schedH">Today's stops</h2><p id="schedSub"></p></div><button class="btn" type="button" id="toggleAdd" aria-expanded="false">+ Add a stop</button></div>
+      <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+      <ol class="stops" id="stops"></ol>
+      <form class="add-stop" id="addStop" hidden>
+        <input type="time" id="sTime" required aria-label="Time">
+        <input id="sPlace" placeholder="Place, e.g. Canyon Creek new build" required aria-label="Place">
+        <input id="sWhy" placeholder="What to check, e.g. Framing inspection" aria-label="What to check">
+        <button class="btn primary" type="submit">Add</button>
+      </form>
+    </section>
+
+    <div class="bar">
+      <div class="tabs" role="tablist" aria-label="Inbox">
+        <button role="tab" data-tab="calls" aria-selected="true">Call back <span class="n" id="nCalls">0</span></button>
+        <button role="tab" data-tab="emails" aria-selected="false">Emails <span class="n" id="nEmails">0</span></button>
+        <button role="tab" data-tab="done" aria-selected="false">Done</button>
+      </div>
+      <div class="tools">
+        <input type="search" id="q" placeholder="Search name, project, city" aria-label="Search">
+        <select id="sort" aria-label="Sort"><option value="pri">Priority first</option><option value="new">Newest first</option><option value="old">Oldest first</option></select>
+      </div>
+    </div>
+
+    <div class="split" id="split">
+      <div class="list" id="list" role="list"></div>
+      <section class="detail" id="detail" aria-live="polite"></section>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const PIN='1234';
+const KEY='speer-control-v1';
+const now=Date.now(), H=3600e3;
+const DEMO=[
+  {id:'v1',kind:'call',src:'Voicemail',name:'Michael Torres',phone:'(214) 555-0143',email:'',city:'Richardson',at:now-1.5*H,pri:'hot',len:'1:12',
+   project:'New custom home',summary:'Owns a lot in Canyon Creek and wants to build a 4-bedroom custom home. Has plans started with an architect and wants a bid.',
+   facts:{'Looking for':'New build on owned lot','Size':'About 4,000 sq ft, 4 bed','Timeline':'Break ground spring 2027','Budget':'Mentioned around $1.2M','Best time':'Weekdays after 4 PM','Referred by':'Neighbor on Canyon Creek Dr'},
+   transcript:"Hi, this is Michael Torres. We bought a lot over in Canyon Creek and a neighbor said you built the house down the street. We've got plans started with an architect, about four thousand square feet, four bedrooms, and we'd love to get a bid. We're hoping to break ground in the spring. Budget's somewhere around one point two. Best to reach me after four on weekdays. Thanks."},
+  {id:'v2',kind:'call',src:'Voicemail',name:'Sarah Whitfield',phone:'(972) 555-0187',email:'',city:'Plano',at:now-4*H,pri:'hot',len:'0:48',
+   project:'Second-story addition',summary:'Growing family, wants to add a second story over the existing one-story home. Asked if they can stay in the house during construction.',
+   facts:{'Looking for':'Second-story addition','Size':'2 bedrooms and a bath upstairs','Timeline':'Would like it done before next school year','Budget':'Not mentioned','Best time':'Mornings','Question':'Can they live in the home during the build?'},
+   transcript:"Hey, my name is Sarah Whitfield, I'm in Plano. We have a one-story and we're running out of room, so we're thinking about adding a second story, maybe two bedrooms and a bath. I wanted to ask whether we could stay in the house while that's going on. Mornings are best. Thank you!"},
+  {id:'v3',kind:'call',src:'Missed call',name:'Unknown caller',phone:'(469) 555-0112',email:'',city:'',at:now-6*H,pri:'normal',len:'',
+   project:'Unknown',summary:'Missed call with no voicemail. Called twice within 10 minutes.',
+   facts:{'Calls':'2 in 10 minutes','Voicemail':'None left'},transcript:''},
+  {id:'v4',kind:'call',src:'Voicemail',name:'David Kim',phone:'(214) 555-0166',email:'',city:'Dallas',at:now-26*H,pri:'normal',len:'0:57',
+   project:'Kitchen and bath remodel',summary:'Wants a full kitchen remodel and a primary bath update in a 1980s home. Saw the before and after on the website.',
+   facts:{'Looking for':'Kitchen + primary bath remodel','Home':'1980s two-story','Timeline':'Flexible, this year','Budget':'$150K to $200K','Best time':'Any time, text first','Found us':'Website before and after'},
+   transcript:"Hi, David Kim here. I saw the kitchen before and after on your website, and that's pretty much exactly our kitchen. Eighties house in Dallas. We'd like to redo the kitchen and the primary bath. Thinking one fifty to two hundred. Feel free to text me first. Thanks."},
+  {id:'v5',kind:'call',src:'Voicemail',name:'Linda Alvarez',phone:'(972) 555-0129',email:'',city:'Frisco',at:now-30*H,pri:'normal',len:'0:35',
+   project:'Covered patio',summary:'Wants a covered patio with an outdoor kitchen. Asked about permit timing in Frisco.',
+   facts:{'Looking for':'Covered patio + outdoor kitchen','Timeline':'Before summer','Budget':'Not mentioned','Best time':'Evenings','Question':'How long do Frisco permits take?'},
+   transcript:"Hi, it's Linda Alvarez in Frisco. We want a covered patio and maybe an outdoor kitchen. How long do permits usually take in Frisco? Evenings are good. Thanks."},
+  {id:'v6',kind:'call',src:'Web form',name:'Greg & Amy Patel',phone:'(469) 555-0175',email:'patel.family@example.com',city:'Prosper',at:now-50*H,pri:'normal',len:'',
+   project:'New custom home',summary:'Submitted the website form. Looking for a builder for a 5,500 sq ft home on 1 acre in Prosper.',
+   facts:{'Looking for':'New build on 1 acre','Size':'About 5,500 sq ft','Timeline':'Design in 2027','Budget':'Not given','Best time':'Not given'},
+   transcript:"Website form: We just closed on an acre in Prosper and are interviewing builders for a ~5,500 sq ft home. Would love to see examples of similar homes."},
+  {id:'e1',kind:'email',src:'Email',name:'Jennifer Moss',phone:'(214) 555-0190',email:'jmoss@example.com',city:'Richardson',at:now-2*H,pri:'hot',
+   project:'New custom home',subject:'Teardown and rebuild near Canyon Creek',summary:'Asking if Speer handles demolition and rebuild, and wants to schedule a site visit next week.',
+   facts:{'Needs':'Demo + new build','Asks for':'Site visit next week','Timeline':'Start late 2027'},
+   body:"Hello,\n\nWe own a 1970s home near Canyon Creek and are considering tearing it down and building new. Do you handle the demolition as well? If so, could you come out to see the lot sometime next week?\n\nThanks,\nJennifer Moss\n(214) 555-0190"},
+  {id:'e2',kind:'email',src:'Email',name:'Tom Becker',phone:'',email:'tbecker@example.com',city:'Plano',at:now-20*H,pri:'normal',
+   project:'Attic conversion',subject:'Attic to game room',summary:'Wants a quote to convert attic space into a game room, similar to a project a neighbor had done.',
+   facts:{'Needs':'Attic conversion','Asks for':'Rough price range','Timeline':'Within 6 months'},
+   body:"Hi there,\n\nOur neighbor on Forest Grove had their attic turned into a game room and recommended you. We'd like something similar. Could you give us a rough price range?\n\nTom"},
+  {id:'e3',kind:'email',src:'Email',name:'Rachel Nguyen',phone:'(972) 555-0158',email:'rnguyen@example.com',city:'Allen',at:now-44*H,pri:'normal',
+   project:'Window replacement',subject:'Replacing 30+ windows',summary:'Needs about 30 windows replaced in a two-story home and asked if Speer does window-only jobs.',
+   facts:{'Needs':'About 30 windows','Asks for':'Whether window-only jobs are taken','Timeline':'Before summer'},
+   body:"Good afternoon,\n\nWe need to replace around 30 windows in our two-story home in Allen. Do you take window-only jobs? If so, what are next steps?\n\nRachel Nguyen\n(972) 555-0158"},
+  {id:'d1',kind:'call',src:'Voicemail',name:'Brian Holt',phone:'(214) 555-0121',email:'',city:'Dallas',at:now-70*H,pri:'normal',len:'0:40',done:now-60*H,
+   project:'Addition',summary:'Wanted an in-law suite addition. Called back and scheduled a site visit.',facts:{'Outcome':'Site visit scheduled'},transcript:'',notes:[{t:'Called back. Site visit set for Thursday 10 AM.',at:now-60*H}]}
+];
+
+let S;
+function load(){try{const r=localStorage.getItem(KEY);if(r){S=JSON.parse(r);return}}catch(e){}S={items:JSON.parse(JSON.stringify(DEMO))}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+load();
+
+const $=id=>document.getElementById(id);
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function ago(t){const m=Math.round((Date.now()-t)/60000);if(m<60)return m+'m ago';const h=Math.round(m/60);if(h<24)return h+'h ago';const d=Math.round(h/24);return d===1?'Yesterday':d+' days ago'}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)}
+
+/* PIN gate (asked every visit) */
+$('pinForm').addEventListener('submit',e=>{e.preventDefault();if($('pin').value===PIN){document.body.classList.remove('locked');$('gate').hidden=true;render()}else{$('pinErr').textContent='Incorrect PIN.';$('pin').value='';$('pin').focus()}});
+$('lock').addEventListener('click',()=>{document.body.classList.add('locked');$('gate').hidden=false;$('pin').value='';$('pinErr').textContent='';$('pin').focus()});
+$('resetDemo').addEventListener('click',()=>{S={items:JSON.parse(JSON.stringify(DEMO))};save();sel=null;render();toast('Demo data reset')});
+
+
+const STOPS=[
+  {id:'s1',t:'07:30',place:'Canyon Creek new build',area:'Richardson',why:'Morning walk with framing crew, check second-floor joists',who:'Framing crew lead'},
+  {id:'s2',t:'09:00',place:'Second-story addition',area:'Frisco',why:'City framing inspection, meet inspector on site',who:'City of Frisco inspector'},
+  {id:'s3',t:'11:00',place:'Kitchen remodel',area:'Dallas',why:'Countertop template and cabinet delivery check',who:'Homeowner + fabricator'},
+  {id:'s4',t:'13:30',place:'Site visit: Torres lot',area:'Richardson',why:'Walk the lot, review architect plans for bid',who:'Michael Torres'},
+  {id:'s5',t:'15:30',place:'Attic game room',area:'Plano',why:'Drywall progress and punch list',who:'Drywall sub'},
+  {id:'s6',t:'17:00',place:'Supplier pickup',area:'Richardson',why:'Pick up window order samples',who:''}
+];
+function hm(t){const [h,m]=t.split(':').map(Number);return h*60+m}
+function fmt(t){const [h,m]=t.split(':').map(Number);return ((h+11)%12+1)+':'+String(m).padStart(2,'0')+(h<12?' AM':' PM')}
+function renderStops(){
+  if(!S.stops)S.stops=JSON.parse(JSON.stringify(STOPS));
+  const list=S.stops.slice().sort((a,b)=>hm(a.t)-hm(b.t)),n=new Date(),mins=n.getHours()*60+n.getMinutes();
+  const next=list.find(x=>!x.ok);const done=list.filter(x=>x.ok).length;
+  $('schedSub').textContent=`${done} of ${list.length} checked in`+(next?` · Next: ${fmt(next.t)}, ${next.place}`:' · All done for today');
+  $('progBar').style.width=(list.length?done/list.length*100:0)+'%';
+  $('stops').innerHTML=list.map(x=>`<li class="stop ${x.ok?'ok':''} ${next&&x.id===next.id?'now':''}">
+    <span class="tm">${esc(fmt(x.t))}</span><span class="dot" aria-hidden="true"></span>
+    <div><div class="place">${esc(x.place)}${x.area?' · '+esc(x.area):''}</div><div class="why">${esc(x.why)}</div>
+      <div class="meta">${x.who?'With '+esc(x.who)+' · ':''}<a href="https://www.google.com/maps/search/${encodeURIComponent(x.place+' '+(x.area||'')+' TX')}" target="_blank" rel="noopener">Directions</a>${x.ok?' · Checked in '+esc(new Date(x.ok).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})):''}</div></div>
+    <div class="acts">${x.ok?`<button class="btn" type="button" data-undo="${esc(x.id)}">Undo</button>`:`<button class="btn good" type="button" data-in="${esc(x.id)}">Check in</button>`}<button class="btn" type="button" data-del="${esc(x.id)}" aria-label="Remove stop">Remove</button></div></li>`).join('')||'<li class="empty">No stops today.</li>';
+  $('stops').querySelectorAll('[data-in]').forEach(b=>b.addEventListener('click',()=>{S.stops.find(x=>x.id===b.dataset.in).ok=Date.now();save();render();toast('Checked in')}));
+  $('stops').querySelectorAll('[data-undo]').forEach(b=>b.addEventListener('click',()=>{delete S.stops.find(x=>x.id===b.dataset.undo).ok;save();render()}));
+  $('stops').querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{S.stops=S.stops.filter(x=>x.id!==b.dataset.del);save();render();toast('Stop removed')}));
+}
+$('toggleAdd').addEventListener('click',()=>{const f=$('addStop');f.hidden=!f.hidden;$('toggleAdd').setAttribute('aria-expanded',!f.hidden);if(!f.hidden)$('sTime').focus()});
+$('addStop').addEventListener('submit',e=>{e.preventDefault();const t=$('sTime').value,p=$('sPlace').value.trim();if(!t||!p)return;
+  S.stops.push({id:'s'+Date.now(),t,place:p,area:'',why:$('sWhy').value.trim(),who:''});save();e.target.reset();e.target.hidden=true;$('toggleAdd').setAttribute('aria-expanded','false');render();toast('Stop added')});
+
+let tab='calls',sel=null;
+const d=new Date();$('today').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+const hr=d.getHours();$('greet').textContent=(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening')+'.';
+
+function visible(){
+  const q=$('q').value.trim().toLowerCase();
+  let a=S.items.filter(i=>tab==='done'?i.done:(!i.done&&(tab==='calls'?i.kind==='call':i.kind==='email')));
+  if(q)a=a.filter(i=>[i.name,i.project,i.city,i.summary,i.subject].join(' ').toLowerCase().includes(q));
+  const s=$('sort').value;
+  a.sort((x,y)=>s==='old'?x.at-y.at:s==='new'||tab==='done'?y.at-x.at:((y.pri==='hot')-(x.pri==='hot'))||y.at-x.at);
+  return a;
+}
+function render(){
+  renderStops();
+  const open=S.items.filter(i=>!i.done),calls=open.filter(i=>i.kind==='call'),emails=open.filter(i=>i.kind==='email');
+  const hot=open.filter(i=>i.pri==='hot').length,vm=S.items.filter(i=>i.src==='Voicemail'&&Date.now()-i.at<24*H).length;
+  const doneWk=S.items.filter(i=>i.done&&Date.now()-i.done<7*24*H).length;
+  $('nCalls').textContent=calls.length;$('nEmails').textContent=emails.length;
+  $('greetSub').textContent=open.length?`You have ${(S.stops||[]).filter(x=>!x.ok).length} stops left today, ${calls.length} ${calls.length===1?'person':'people'} to call back, and ${emails.length} ${emails.length===1?'email':'emails'} to answer.`:'You are all caught up.';
+  $('stats').innerHTML=[[calls.length,'Calls to return',''],[emails.length,'Emails to answer',''],[hot,'Marked urgent','hot'],[doneWk,'Handled this week','']]
+    .map(([n,l,c])=>`<div class="stat ${c}"><b>${n}</b><span>${l}</span></div>`).join('');
+  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));
+  const a=visible();
+  if(!a.find(i=>i.id===sel))sel=a[0]?a[0].id:null;
+  $('list').innerHTML=a.length?a.map(i=>`<button class="item" role="listitem" data-id="${esc(i.id)}" aria-current="${i.id===sel}">
+      <div class="r1"><span class="who">${esc(i.name)}</span><span class="when">${esc(ago(i.at))}</span></div>
+      <div class="what">${esc(i.kind==='email'?i.subject+' · ':'')}${esc(i.summary)}</div>
+      <div class="tags">${i.pri==='hot'&&!i.done?'<span class="tag hot">Urgent</span>':''}<span class="tag ${i.src==='Voicemail'?'vm':''}">${esc(i.src)}${i.len?' · '+esc(i.len):''}</span>${i.project&&i.project!=='Unknown'?`<span class="tag">${esc(i.project)}</span>`:''}${i.done?'<span class="tag ok">Done</span>':''}</div>
+    </button>`).join(''):`<div class="empty">${tab==='done'?'Nothing marked done yet.':'Nothing waiting. Nice work.'}</div>`;
+  $('list').querySelectorAll('.item').forEach(b=>b.addEventListener('click',()=>{sel=b.dataset.id;render();$('split').classList.add('show-d');window.scrollTo({top:$('split').offsetTop-10})}));
+  renderDetail();
+}
+function renderDetail(){
+  const i=S.items.find(x=>x.id===sel),el=$('detail');
+  if(!i){el.innerHTML='<div class="empty">Select an item to see details.</div>';return}
+  const facts=Object.entries(i.facts||{}).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+  const notes=(i.notes||[]).map(n=>`<li>${esc(n.t)}<small>${esc(ago(n.at))}</small></li>`).join('');
+  const isEmail=i.kind==='email';
+  el.innerHTML=`<button class="btn back" type="button" id="back">&larr; Back to list</button>
+   <div class="d-head"><div><h2>${esc(i.name)}</h2><div class="sub">${esc(i.src)} · ${esc(ago(i.at))}${i.city?' · '+esc(i.city):''}${i.project?' · '+esc(i.project):''}</div>
+     <div class="contact">${i.phone?`<span>Phone: <a href="tel:${esc(i.phone.replace(/[^0-9+]/g,''))}">${esc(i.phone)}</a></span>`:''}${i.email?`<span>Email: <a href="mailto:${esc(i.email)}">${esc(i.email)}</a></span>`:''}</div></div>
+     <div class="actions">${i.phone?`<a class="btn primary" href="tel:${esc(i.phone.replace(/[^0-9+]/g,''))}">Call</a>`:''}${i.email?`<a class="btn ${i.phone?'':'primary'}" href="mailto:${esc(i.email)}?subject=${encodeURIComponent('Re: '+(i.subject||'Your project with Speer Custom Homes'))}">Reply</a>`:''}
+       ${i.done?'<button class="btn" type="button" id="undo">Move back to inbox</button>':`<button class="btn good" type="button" id="done">${isEmail?'Mark answered':'Mark called back'}</button>`}
+       ${i.done?'':`<button class="btn" type="button" id="pri">${i.pri==='hot'?'Remove urgent':'Mark urgent'}</button>`}</div></div>
+   <div class="sum"><h3>${isEmail?'Email summary':i.src==='Voicemail'?'Voicemail summary':'Summary'}</h3><p class="lead">${esc(i.summary)}</p><dl class="facts">${facts}</dl></div>
+   ${i.src==='Voicemail'&&i.len?`<div class="sec"><h3>Voicemail</h3><div class="audio"><span>&#9654;</span><span class="bar2"></span><span>${esc(i.len)} · plays here at launch</span></div><details><summary>Read full transcript</summary><p class="transcript">${esc(i.transcript)}</p></details></div>`:''}
+   ${i.transcript&&i.src!=='Voicemail'?`<div class="sec"><h3>Message</h3><p class="transcript">${esc(i.transcript)}</p></div>`:''}
+   ${isEmail?`<div class="sec"><h3>Subject: ${esc(i.subject)}</h3><p class="transcript">${esc(i.body)}</p></div>`:''}
+   <div class="sec"><h3>Notes</h3><ul class="notes">${notes}</ul><label for="note" style="position:absolute;left:-999px">Add a note</label><textarea id="note" placeholder="Add a note, e.g. Left voicemail, try again Friday"></textarea><div style="margin-top:8px"><button class="btn" type="button" id="addNote">Save note</button></div></div>`;
+  const on=(id,f)=>{const b=document.getElementById(id);if(b)b.addEventListener('click',f)};
+  on('back',()=>$('split').classList.remove('show-d'));
+  on('done',()=>{i.done=Date.now();save();toast(isEmail?'Marked answered':'Marked called back');render()});
+  on('undo',()=>{delete i.done;save();toast('Moved back to inbox');render()});
+  on('pri',()=>{i.pri=i.pri==='hot'?'normal':'hot';save();render()});
+  on('addNote',()=>{const v=$('note').value.trim();if(!v)return;(i.notes=i.notes||[]).push({t:v,at:Date.now()});save();renderDetail();toast('Note saved')});
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;sel=null;$('split').classList.remove('show-d');render()}));
+$('q').addEventListener('input',render);$('sort').addEventListener('change',render);
+}
+</script>
+</body>
+</html>
