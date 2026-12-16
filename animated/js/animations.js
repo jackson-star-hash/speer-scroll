@@ -38,7 +38,14 @@
     var DUR = 24, target = 0, cur = 0, curStage = 0, lastT = -1;
 
     /* film source: smaller encode on phones */
-    film.src = matchMedia('(max-width: 800px)').matches ? 'video/build-film-sm.mp4' : 'video/build-film.mp4';
+    var filmUrl = matchMedia('(max-width: 800px)').matches ? 'video/film-sm.mp4' : 'video/film-hd.mp4';
+    /* download the whole (small) film once, then scrub it from memory: seeking a blob is instant,
+       seeking over the network makes the browser re-request ranges on every scroll tick */
+    if (window.fetch && window.URL && URL.createObjectURL) {
+      fetch(filmUrl).then(function (r) { if (!r.ok) throw 0; return r.blob(); })
+        .then(function (b) { film.src = URL.createObjectURL(b); })
+        .catch(function () { film.src = filmUrl; });
+    } else { film.src = filmUrl; }
     film.addEventListener('loadedmetadata', function () { DUR = film.duration || DUR; ScrollTrigger.refresh(); });
     film.addEventListener('loadeddata', function () { try { var p = film.play(); if (p && p.then) p.then(function () { film.pause(); film.currentTime = cur; }); } catch (e) {} });
 
